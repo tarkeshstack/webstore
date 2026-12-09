@@ -136,11 +136,7 @@ pre.code{margin:0;padding:14px;background:var(--c-sunk);border-top:1px solid var
 .scrim[hidden],.box[hidden]{display:none}
 .box{width:min(540px,100%)}
 @media(min-width:1000px){body.boxopen{padding-right:min(540px,100%)}}
-@media(max-width:999px){
-.box{top:auto;left:0;width:100%;height:48vh;border-left:0;border-top:2px solid var(--c-accent,#F2B705);box-shadow:0 -8px 24px rgba(0,0,0,.2);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));gap:8px;overflow:auto}
-.box>p{display:none}.box-head h3{font-size:20px}
-.box-prev{min-height:120px;flex:1 0 120px}
-body.boxopen{padding-bottom:48vh}}
+
 .box-prev{flex:1;min-height:140px;overflow:auto;border:1px solid var(--c-line);border-radius:8px;background:var(--bg,#fff);position:relative}
 .box.dropping .box-prev{outline:3px dashed var(--c-accent,#F2B705);outline-offset:-3px}
 .bx-empty{padding:40px 18px;text-align:center;color:var(--c-mute)}
@@ -166,6 +162,19 @@ details.cd summary{cursor:pointer;color:var(--c-mute);font-size:13px;margin-bott
 .box-acts{display:flex;gap:8px;flex-wrap:wrap}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;z-index:90;background:var(--c-ink);color:var(--c-bg);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:500;pointer-events:none;transition:.2s;max-width:calc(100vw - 32px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:999px){
+.box{top:auto;left:0;width:100%;height:auto;max-height:none;border-left:0;border-top:2px solid var(--c-accent,#F2B705);box-shadow:0 -8px 24px rgba(0,0,0,.22);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));gap:10px;overflow:auto;border-radius:16px 16px 0 0}
+.box:not(.full)>*:not(.box-head){display:none}
+.box:not(.full) .box-head{cursor:pointer}
+.box.full{height:92vh}
+.box>p{display:none}
+.box-head h3{font-size:22px;display:flex;align-items:center;gap:8px}
+.box-head h3 small{font:600 13px var(--f-mono);background:var(--c-accent,#F2B705);color:#141E27;border-radius:99px;padding:2px 9px}
+.box-head .mini{padding:10px 16px;font-size:15px}
+.box-prev{flex:1 0 200px}
+.box-acts .big{flex:1}
+body.boxopen{padding-bottom:76px}
+.toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -217,7 +226,7 @@ details.cd summary{cursor:pointer;color:var(--c-mute);font-size:13px;margin-bott
 
 <div class="scrim" id="scrim" hidden></div>
 <aside class="box" id="box" hidden aria-label="Your page">
-  <div class="box-head"><h3>Your page</h3><button class="mini" id="boxClose" type="button">Close</button></div>
+  <div class="box-head"><h3>Your page <small id="boxN">0</small></h3><button class="mini" id="boxClose" type="button">Close</button></div>
   <p>Drag any part from the store into this panel, or press “+ Toolbox”. Your page builds here as you go. Drag its rows to reorder.</p>
   <div class="box-prev" id="boxPrev" aria-label="Live page preview"></div>
   <div class="box-acts"><button class="big" id="dlJson" type="button">Download JSON</button><button class="big" id="dlCss" type="button">Download CSS</button></div>
@@ -2634,7 +2643,7 @@ add('mobile','Phone screens','Bottom sheet',
     if(p.fit)fitFrame(host,root);
   }
   function renderBox(){
-    var n=state.box.length;$('#boxCount').textContent=n;$('#boxCount').dataset.n=n;
+    var n=state.box.length;$('#boxN').textContent=n+(n===1?' part':' parts');$('#boxCount').textContent=n;$('#boxCount').dataset.n=n;
     var pv=$('#boxPrev');pv.textContent='';
     if(!n)pv.appendChild(el('div','bx-empty','<b>Empty page</b>Drag a part here, or press “+ Toolbox” under any part.'));
     state.box.forEach(function(c,i){var p=partMap[c];
@@ -2701,11 +2710,17 @@ add('mobile','Phone screens','Bottom sheet',
   $('#dlJson').addEventListener('click',function(){saveFile('my-page.json',pageJson(),'application/json')});
   $('#dlCss').addEventListener('click',function(){saveFile('my-page.css',pageCss(),'text/css')});
   $('#dlHtml').addEventListener('click',function(){saveFile('my-page.html','<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My page</title>\n'+codeAll(state.box.map(function(c){return partMap[c]})).replace('<style>','<style>\nbody{margin:0}')+'</body></html>','text/html')});
-  function openBox(o,auto){if(o)$('#side').classList.remove('open');$('#box').hidden=!o;$('#scrim').hidden=true;document.body.classList.toggle('boxopen',!!o);if(!auto)store.set('uihs.boxclosed',o?0:1)}
-  $('#boxBtn').addEventListener('click',function(){openBox($('#box').hidden)});
-  if(!store.get('uihs.boxclosed',0))openBox(true,true);
-  $('#boxClose').addEventListener('click',function(){openBox(false)});
-  function openSide(o){$('#side').classList.toggle('open',o);$('#menuBtn').setAttribute('aria-expanded',String(o));var nar=window.innerWidth<1000;if(o){if(nar)openBox(false,true);$('#scrim').hidden=!nar}else{$('#scrim').hidden=true;if(nar&&!store.get('uihs.boxclosed',0))openBox(true,true)}}
+  function isNar(){return window.innerWidth<1000}
+  function setSheet(f){$('#box').classList.toggle('full',f);$('#boxClose').textContent=isNar()?(f?'Done ▼':'Open ▲'):'Close'}
+  function openBox(o,auto){if(o)$('#side').classList.remove('open');$('#box').hidden=!o;$('#scrim').hidden=true;document.body.classList.toggle('boxopen',!!o);
+    if(isNar()){if(o&&!auto)setSheet(true);else setSheet($('#box').classList.contains('full')&&!!o)}
+    else{$('#box').classList.remove('full');setSheet(false)}
+    if(!auto&&!isNar())store.set('uihs.boxclosed',o?0:1)}
+  $('#boxBtn').addEventListener('click',function(){if(isNar()){$('#box').hidden?openBox(true,true):0;setSheet(!$('#box').classList.contains('full'))}else openBox($('#box').hidden)});
+  $('#box .box-head').addEventListener('click',function(e){if(isNar()&&!$('#box').classList.contains('full')&&e.target.id!=='boxClose')setSheet(true)});
+  if(isNar()||!store.get('uihs.boxclosed',0))openBox(true,true);
+  $('#boxClose').addEventListener('click',function(){if(isNar())setSheet(!$('#box').classList.contains('full'));else openBox(false)});
+  function openSide(o){$('#side').classList.toggle('open',o);$('#menuBtn').setAttribute('aria-expanded',String(o));var nar=window.innerWidth<1000;if(o){if(nar)openBox(false,true);$('#scrim').hidden=!nar}else{$('#scrim').hidden=true;if(nar)openBox(true,true)}}
   $('#menuBtn').addEventListener('click',function(){openSide(!$('#side').classList.contains('open'))});
   $('#sideClose').addEventListener('click',function(){openSide(false)});
   $('#scrim').addEventListener('click',function(){openSide(false)});
