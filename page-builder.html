@@ -307,6 +307,7 @@ body.navoff .app{grid-template-columns:minmax(0,1fr)!important}body.navoff #nav{
   </section>
 </div>
 <footer class="status"><span id="stSel"></span><span class="sp"></span><span class="eyebrow" id="bcount"></span><div class="seg" id="devs" role="group" aria-label="Preview width"><button data-d="desktop">Desktop</button><button data-d="tablet">Tablet</button><button data-d="mobile">Mobile</button></div></footer>
+<dialog id="embdlg"><div class="row" style="justify-content:space-between"><b>Embed code</b><button class="mini" id="embX" type="button">Close</button></div><p class="hint" style="padding:0;max-width:none">Paste this into any website. It loads each component from your store, in your page colour. Per-block layout and version picks are not included.</p><textarea id="embT" readonly spellcheck="false" style="width:100%;min-height:200px;font:12px var(--f-mono)"></textarea><div class="row" style="margin-top:8px"><button class="tbtn acc" id="embC" type="button">Copy code</button><span id="embM" class="eyebrow"></span></div></dialog>
 <dialog id="codedlg"><div class="row" style="justify-content:space-between"><b>Edit code</b><button class="mini" id="codeX" type="button">Done</button></div><label class="f">HTML<textarea id="codeH" spellcheck="false"></textarea></label><label class="f">CSS<textarea id="codeC" spellcheck="false"></textarea></label></dialog>
 <div id="store" hidden role="dialog" aria-label="Template store">
   <div class="ts-top">
@@ -489,7 +490,7 @@ function ribHtml(b){
   /* home */
   return grp('Quick insert',QUICK.map(q=>thumbBtn(q[0],64,44,'data-add="'+q[0]+'"',q[1])).join(''))+
     grp('Selected block',rb('↑','Move up','data-bact="up"',!b||i<1)+rb('↓','Move down','data-bact="down"',!b||i>=P.blocks.length-1)+rb('⧉','Duplicate','data-bact="dup"',!b)+rb('✕','Delete','data-bact="del"',!b))+
-    grp('Page',rb('▦','Templates','data-act="tpl"')+rb('📂','Open JSON','data-clk="#open"')+rb('🗑','Clear page','data-clk="#clear"')+rb('⤓','Export','data-clk="#export"')+'<a class="rb" href="index.html"><span class="ic">⌂</span><span>Main store</span></a>')}
+    grp('Page',rb('▦','Templates','data-act="tpl"')+rb('📂','Open JSON','data-clk="#open"')+rb('🗑','Clear page','data-clk="#clear"')+rb('⤓','Export','data-clk="#export"')+rb('&lt;/&gt;','Embed code','data-act="embed"')+'<a class="rb" href="index.html"><span class="ic">⌂</span><span>Main store</span></a>')}
 function galList(){return PARTS.filter(p=>(galA==='*'||p.a===galA)&&(!galQ||(p.n+' '+p.b+' '+p.c).toLowerCase().includes(galQ)))}
 function drawGal(){const g=$('#gal');
   $$('#insp [data-gal]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.gal===galA));
@@ -530,6 +531,18 @@ $('#navlist').addEventListener('click',e=>{const t=e.target.closest('[data-pick]
 $('.canvas-pane').addEventListener('click',e=>{if(e.target.closest('.blk')||!sel)return;sel=null;if(tabI==='block')tabI='home';$$('#page .blk.sel').forEach(x=>{x.classList.remove('sel');const o=$('.vbar',x);if(o)o.remove()});renderInspector()});
 $('#codeH').addEventListener('input',e=>{const b=blockBy(sel);if(b){b.html=e.target.value;refresh(b);persist()}});
 $('#codeC').addEventListener('input',e=>{const b=blockBy(sel);if(b){b.css=e.target.value;refresh(b);persist()}});
+
+function embedCode(){
+  const name=a=>{const i=BRANDS.findIndex(c=>c[1].toLowerCase()===(a||'').toLowerCase());return i<0?(a||''):['yellow','blue','red','green','violet','orange','graphite'][i]};
+  const rad=r=>({2:'sharp',8:'soft',16:'round'}[r]||r);
+  const L=['<script src="https://webstore.solutions/embed.js" defer><\/script>'];
+  P.blocks.forEach(b=>{const T=Object.assign({},P.theme,b.theme||{});
+    L.push('<div data-ui-component="'+b.code+'" data-color="'+name(T.accent)+'" data-mode="'+(T.mode||'light')+'" data-radius="'+rad(T.radius)+'"></div>')});
+  return L.join('\n')}
+function openEmbed(){if(!P.blocks.length){toast('Add a block first.');return}$('#embT').value=embedCode();$('#embM').textContent='';$('#embdlg').showModal()}
+$('#embX').addEventListener('click',()=>$('#embdlg').close());
+$('#embC').addEventListener('click',()=>{const t=$('#embT');t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(()=>{$('#embM').textContent='Copied'}).catch(()=>{});else $('#embM').textContent=ok?'Copied':'Press Ctrl+C'});
 $('#codeX').addEventListener('click',()=>$('#codedlg').close());
 
 /* ---------- drag and drop ---------- */
@@ -589,6 +602,7 @@ $('#insp').addEventListener('click',e=>{const t=e.target.closest('button');if(!t
   else if(t.dataset.act==='tpl'){openStore()}
   else if(t.dataset.act==='nav'){toggleNav()}
   else if(t.dataset.act==='code'){openCode()}
+  else if(t.dataset.act==='embed'){openEmbed()}
   else if(t.dataset.brand){snap();const [a,i]=t.dataset.brand.split('|');P.theme.accent=a;P.theme.ink=i;applyPageVars();renderInspector();persist()}
   else if(t.dataset.var!=null&&b){setPick(b,t.dataset.var)}
   else if(t.dataset.bcolor!=null&&b){snap();b.theme=b.theme||{};if(!t.dataset.bcolor){delete b.theme.accent;delete b.theme.ink}else{const [a,i]=t.dataset.bcolor.split('|');b.theme.accent=a;b.theme.ink=i}layoutStyle($('#page .blk[data-id="'+b.id+'"]'),b);renderInspector();persist()}
