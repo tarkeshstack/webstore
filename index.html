@@ -160,6 +160,11 @@ pre.code{margin:0;padding:14px;background:var(--c-sunk);border-top:1px solid var
 .bx-h .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bx-g{color:var(--c-mute);font-weight:700;letter-spacing:-2px}
 .bx-b{pointer-events:none;padding:0}
+.bx-v{display:flex;flex-direction:column;gap:6px;padding:8px 10px;background:var(--c-surface);border-bottom:1px solid var(--c-line)}
+.bx-vr{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bx-vl{font:600 11px var(--f-mono);text-transform:uppercase;color:var(--c-mute);margin-right:2px}
+.chip{border:1.5px solid var(--c-line);background:var(--c-bg);color:var(--c-ink);border-radius:99px;padding:7px 13px;font:600 14px var(--f-body);cursor:pointer}
+.chip.on{background:var(--c-accent,#F2B705);border-color:var(--c-accent,#F2B705);color:#141E27}
 .bx-i.before::before,.bx-i.after::after{content:"";position:absolute;left:0;right:0;height:5px;background:var(--c-accent,#F2B705);z-index:5;box-shadow:0 0 0 2px rgba(0,0,0,.25)}
 .bx-i.before::before{top:-3px}.bx-i.after::after{bottom:-3px}
 .bx-i.moving{opacity:.35}
@@ -2652,7 +2657,23 @@ add('mobile','Phone screens','Bottom sheet',
   function syncAddButtons(){
     $$('.part').forEach(function(a){var b=$('button[data-act="add"]',a),on=state.box.indexOf(a.dataset.code)>-1;b.classList.toggle('on',on);b.textContent=on?'In toolbox ✓':'+ Toolbox'});
   }
-  function saveBox(){store.set('uihs.box',state.box);syncAddButtons();renderBox()}
+  var picks=store.get('uihs.picks',{});
+  var GROUP_SKIP=/^(svg|select|ul|ol|table|tbody|thead|tfoot|tr|datalist|nav)$/i,CHILD_SKIP=/^(li|tr|td|th|option|dt|dd|path|circle|rect|line|g|stop|tspan|text)$/i;
+  function groupsOf(html){var t=document.createElement('template');t.innerHTML=html;var out=[];
+    function label(c,i){var tx=(c.textContent||'').replace(/\s+/g,' ').trim();if(tx)return tx.length>14?tx.slice(0,13)+'…':tx;var cl=(c.getAttribute('class')||'').split(/\s+/).filter(Boolean).pop();return cl||('#'+(i+1))}
+    function qual(n){var k=Array.prototype.slice.call(n.children);if(k.length<2||k.length>10)return false;var tg=k[0].tagName;if(CHILD_SKIP.test(tg)||!k.every(function(c){return c.tagName===tg}))return false;
+      var sig=k.map(function(c){return c.outerHTML});return !sig.every(function(x){return x===sig[0]})&&sig.every(function(x){return x.length<2500})}
+    (function walk(n,path){if(n.nodeType===1&&GROUP_SKIP.test(n.tagName))return;
+      if(qual(n)){if(out.length<3)out.push({key:path.join('.'),opts:Array.prototype.map.call(n.children,label)});return}
+      Array.prototype.forEach.call(n.children,function(k,i){walk(k,path.concat(i))})})(t.content,[]);
+    return out}
+  function viewHtml(html,pk){var keys=Object.keys(pk||{});if(!keys.length)return html;
+    var t=document.createElement('template');t.innerHTML=html;var rm=[];
+    keys.forEach(function(k){var n=t.content;if(k!==''){var ix=k.split('.').map(Number);for(var j=0;j<ix.length;j++)n=n&&n.children[ix[j]]}var i=pk[k];
+      if(!n||!(i>=0)||i>=n.children.length)return;Array.prototype.forEach.call(n.children,function(c,j){if(j!==i)rm.push(c)})});
+    rm.forEach(function(c){c.remove()});return t.innerHTML}
+  function viewPart(c){var p=partMap[c],pk=picks[c];if(!pk||!Object.keys(pk).length)return p;var o={};for(var k in p)o[k]=p[k];o.html=viewHtml(p.html,pk);return o}
+  function saveBox(){store.set('uihs.box',state.box);store.set('uihs.picks',picks);syncAddButtons();renderBox()}
   function toggleBox(code){
     var i=state.box.indexOf(code);
     if(i>-1){state.box.splice(i,1);toast('Removed '+code)}else{state.box.push(code);toast('Added '+code+' to your page')}
@@ -2669,10 +2690,14 @@ add('mobile','Phone screens','Bottom sheet',
     var pv=$('#boxPrev');pv.textContent='';
     if(!n)pv.appendChild(el('div','bx-empty','<b>Empty page</b>Drag a part here, or press “+ Toolbox” under any part.'));
     state.box.forEach(function(c,i){var p=partMap[c];
-      var it=el('div','bx-i','<div class="bx-h" draggable="true" title="Drag to reorder"><span class="bx-g">⋮⋮</span><span class="pn">'+c+'</span><span class="nm">'+esc(p.name)+'</span><button class="mini" data-m="up" type="button" aria-label="Move up">↑</button><button class="mini" data-m="down" type="button" aria-label="Move down">↓</button><button class="mini" data-m="rm" type="button" aria-label="Remove '+c+'">✕</button></div><div class="bx-b"></div>');
-      it.dataset.i=i;pv.appendChild(it);mountPage($('.bx-b',it),p);
+      var it=el('div','bx-i','<div class="bx-h" draggable="true" title="Drag to reorder"><span class="bx-g">⋮⋮</span><span class="pn">'+c+'</span><span class="nm">'+esc(p.name)+'</span><button class="mini" data-m="up" type="button" aria-label="Move up">↑</button><button class="mini" data-m="down" type="button" aria-label="Move down">↓</button><button class="mini" data-m="rm" type="button" aria-label="Remove '+c+'">✕</button></div><div class="bx-v"></div><div class="bx-b"></div>');
+      it.dataset.i=i;pv.appendChild(it);mountPage($('.bx-b',it),viewPart(c));
+      var gs=groupsOf(p.html),vb=$('.bx-v',it);
+      gs.forEach(function(g,gi){var row=el('div','bx-vr','<span class="bx-vl">'+(gs.length>1?'Choose '+(gi+1):'Pick one')+'</span>'),cur=(picks[c]||{})[g.key];
+        [['All',-1]].concat(g.opts.map(function(o,oi){return [o,oi]})).forEach(function(x){var b=el('button','chip'+((cur==null?-1:cur)===x[1]?' on':''),esc(x[0]));b.type='button';b.dataset.c=c;b.dataset.k=g.key;b.dataset.o=x[1];row.appendChild(b)});vb.appendChild(row)});
+      if(!gs.length)vb.remove();
     });
-    $('#boxCode').value=n?codeAll(state.box.map(function(c){return partMap[c]})):'';
+    $('#boxCode').value=n?codeAll(state.box.map(viewPart)):'';
     markRes();
     ['#copyAll','#dlJson','#dlCss','#dlHtml'].forEach(function(q){$(q).disabled=!n});
   }
@@ -2695,6 +2720,8 @@ add('mobile','Phone screens','Bottom sheet',
   $('#boxQ').addEventListener('input',function(){resShown=12;renderRes()});
   $('#boxQx').addEventListener('click',function(){$('#boxQ').value='';renderRes();$('#boxQ').focus()});
   $('#boxPrev').addEventListener('click',function(e){
+    var ch=e.target.closest('button.chip');
+    if(ch){var c=ch.dataset.c,k=ch.dataset.k,o=+ch.dataset.o;picks[c]=picks[c]||{};if(o<0)delete picks[c][k];else picks[c][k]=o;if(!Object.keys(picks[c]).length)delete picks[c];saveBox();return}
     var b=e.target.closest('button[data-m]');if(!b)return;var i=+b.closest('.bx-i').dataset.i,m=b.dataset.m;
     if(m==='rm'){state.box.splice(i,1)}else{var j=m==='up'?i-1:i+1;if(j<0||j>=state.box.length)return;var c=state.box.splice(i,1)[0];state.box.splice(j,0,c)}
     saveBox();
@@ -2746,11 +2773,11 @@ add('mobile','Phone screens','Bottom sheet',
     var b=BRANDS[cfg.brand];
     return JSON.stringify({format:'ui-hardware-page',version:1,title:'My page',
       theme:{accent:b.h,ink:b.i,radius:CORNERS[cfg.corner].v,mode:cfg.stage},
-      blocks:state.box.map(function(c,i){var p=partMap[c];return {id:'blk-'+(i+1),component:{code:c,group:(p.a&&p.a.name)||'',bin:p.bin,name:p.name},fit:p.fit||0,html:p.html,css:p.css}})},null,2)}
+      blocks:state.box.map(function(c,i){var p=viewPart(c);return {id:'blk-'+(i+1),component:{code:c,group:(p.a&&p.a.name)||'',bin:p.bin,name:p.name},fit:p.fit||0,html:p.html,css:p.css}})},null,2)}
   function saveFile(name,text,type){var u=URL.createObjectURL(new Blob([text],{type:type})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1500);toast('Downloaded '+name)}
   $('#dlJson').addEventListener('click',function(){saveFile('my-page.json',pageJson(),'application/json')});
   $('#dlCss').addEventListener('click',function(){saveFile('my-page.css',pageCss(),'text/css')});
-  $('#dlHtml').addEventListener('click',function(){saveFile('my-page.html','<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My page</title>\n'+codeAll(state.box.map(function(c){return partMap[c]})).replace('<style>','<style>\nbody{margin:0}')+'</body></html>','text/html')});
+  $('#dlHtml').addEventListener('click',function(){saveFile('my-page.html','<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My page</title>\n'+codeAll(state.box.map(viewPart)).replace('<style>','<style>\nbody{margin:0}')+'</body></html>','text/html')});
   function isNar(){return window.innerWidth<1000}
   function setSheet(f){$('#box').classList.toggle('full',f);$('#boxClose').textContent=isNar()?(f?'Done ▼':'Open ▲'):'Close'}
   function openBox(o,auto){if(o)$('#side').classList.remove('open');$('#box').hidden=!o;$('#scrim').hidden=true;document.body.classList.toggle('boxopen',!!o);
