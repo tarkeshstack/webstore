@@ -163,6 +163,12 @@ details.cd summary{cursor:pointer;color:var(--c-mute);font-size:13px;margin-bott
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;z-index:90;background:var(--c-ink);color:var(--c-bg);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:500;pointer-events:none;transition:.2s;max-width:calc(100vw - 32px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:999px){
+.top-in{height:auto;flex-wrap:wrap;gap:8px;padding:8px 0}
+.brand{margin-right:auto}
+.search{order:5;flex:1 0 100%;max-width:none;height:46px;padding:0 6px 0 14px;background:rgba(255,255,255,.16)}
+.search input{font-size:16px}
+.top-in>a.tbtn{order:6;flex:1;justify-content:center;height:38px;font-size:14px}
+
 .box{top:auto;left:0;width:100%;height:auto;max-height:none;border-left:0;border-top:2px solid var(--c-accent,#F2B705);box-shadow:0 -8px 24px rgba(0,0,0,.22);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));gap:10px;overflow:auto;border-radius:16px 16px 0 0}
 .box:not(.full)>*:not(.box-head){display:none}
 .box:not(.full) .box-head{cursor:pointer}
@@ -188,7 +194,7 @@ body.boxopen{padding-bottom:76px}
       <button class="brand" id="brandHome" type="button" aria-label="UI Hardware Store, back to the first aisle"><span class="nut" aria-hidden="true"></span><span class="brand-name">UI Hardware Store</span></button>
       <label class="search">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="text" inputmode="search" placeholder="Search: slider, clock, checkout…" autocomplete="off" aria-label="Search parts">
+        <input id="q" type="text" inputmode="search" placeholder="Search parts: slider, clock, checkout…" autocomplete="off" aria-label="Search parts">
         <button id="qx" type="button" hidden aria-label="Clear search">×</button>
       </label>
       <a class="tbtn" href="page-builder.html" style="text-decoration:none;font-weight:600;width:auto;padding:0 12px;white-space:nowrap">Page Builder</a>
@@ -2719,6 +2725,7 @@ add('mobile','Phone screens','Bottom sheet',
   $('#boxBtn').addEventListener('click',function(){if(isNar()){$('#box').hidden?openBox(true,true):0;setSheet(!$('#box').classList.contains('full'))}else openBox($('#box').hidden)});
   $('#box .box-head').addEventListener('click',function(e){if(isNar()&&!$('#box').classList.contains('full')&&e.target.id!=='boxClose')setSheet(true)});
   if(isNar()||!store.get('uihs.boxclosed',0))openBox(true,true);
+  window.addEventListener('resize',function(){if(!$('#box').hidden){if(!isNar())$('#box').classList.remove('full');setSheet($('#box').classList.contains('full'));document.body.classList.add('boxopen')}});
   $('#boxClose').addEventListener('click',function(){if(isNar())setSheet(!$('#box').classList.contains('full'));else openBox(false)});
   function openSide(o){$('#side').classList.toggle('open',o);$('#menuBtn').setAttribute('aria-expanded',String(o));var nar=window.innerWidth<1000;if(o){if(nar)openBox(false,true);$('#scrim').hidden=!nar}else{$('#scrim').hidden=true;if(nar)openBox(true,true)}}
   $('#menuBtn').addEventListener('click',function(){openSide(!$('#side').classList.contains('open'))});
