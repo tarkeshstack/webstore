@@ -136,6 +136,11 @@ pre.code{margin:0;padding:14px;background:var(--c-sunk);border-top:1px solid var
 .scrim[hidden],.box[hidden]{display:none}
 .box{width:min(540px,100%)}
 @media(min-width:1000px){body.boxopen{padding-right:min(540px,100%)}}
+@media(max-width:999px){
+.box{top:auto;left:0;width:100%;height:48vh;border-left:0;border-top:2px solid var(--c-accent,#F2B705);box-shadow:0 -8px 24px rgba(0,0,0,.2);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));gap:8px;overflow:auto}
+.box>p{display:none}.box-head h3{font-size:20px}
+.box-prev{min-height:120px;flex:1 0 120px}
+body.boxopen{padding-bottom:48vh}}
 .box-prev{flex:1;min-height:140px;overflow:auto;border:1px solid var(--c-line);border-radius:8px;background:var(--bg,#fff);position:relative}
 .box.dropping .box-prev{outline:3px dashed var(--c-accent,#F2B705);outline-offset:-3px}
 .bx-empty{padding:40px 18px;text-align:center;color:var(--c-mute)}
@@ -2653,7 +2658,7 @@ add('mobile','Phone screens','Bottom sheet',
     var card=e.target.closest&&e.target.closest('.part'),row=e.target.closest&&e.target.closest('.bx-i');
     if(row&&$('#box').contains(row)){drag={kind:'move',i:+row.dataset.i};row.classList.add('moving');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','row')}
     else if(card&&(e.target.classList.contains('stagehost')||e.target.classList.contains('foot-l'))){drag={kind:'new',code:card.dataset.code};e.dataTransfer.effectAllowed='copy';e.dataTransfer.setData('text/plain',card.dataset.code);
-      if(window.innerWidth>=1000&&$('#box').hidden)openBox(true)}
+      if($('#box').hidden)openBox(true,true)}
   });
   document.addEventListener('dragover',function(e){
     if(!drag||!$('#box').contains(e.target))return;e.preventDefault();e.dataTransfer.dropEffect=drag.kind==='move'?'move':'copy';
@@ -2696,14 +2701,15 @@ add('mobile','Phone screens','Bottom sheet',
   $('#dlJson').addEventListener('click',function(){saveFile('my-page.json',pageJson(),'application/json')});
   $('#dlCss').addEventListener('click',function(){saveFile('my-page.css',pageCss(),'text/css')});
   $('#dlHtml').addEventListener('click',function(){saveFile('my-page.html','<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My page</title>\n'+codeAll(state.box.map(function(c){return partMap[c]})).replace('<style>','<style>\nbody{margin:0}')+'</body></html>','text/html')});
-  function openBox(o){if(o)$('#side').classList.remove('open');$('#box').hidden=!o;var wide=window.innerWidth>=1000;$('#scrim').hidden=!o||wide;document.body.classList.toggle('boxopen',!!o&&wide);if(o&&!wide)$('#boxClose').focus()}
-  $('#boxBtn').addEventListener('click',function(){openBox(true)});
+  function openBox(o,auto){if(o)$('#side').classList.remove('open');$('#box').hidden=!o;$('#scrim').hidden=true;document.body.classList.toggle('boxopen',!!o);if(!auto)store.set('uihs.boxclosed',o?0:1)}
+  $('#boxBtn').addEventListener('click',function(){openBox($('#box').hidden)});
+  if(!store.get('uihs.boxclosed',0))openBox(true,true);
   $('#boxClose').addEventListener('click',function(){openBox(false)});
-  function openSide(o){$('#side').classList.toggle('open',o);$('#menuBtn').setAttribute('aria-expanded',String(o));if(o){$('#box').hidden=true;$('#scrim').hidden=false}else if($('#box').hidden){$('#scrim').hidden=true}}
+  function openSide(o){$('#side').classList.toggle('open',o);$('#menuBtn').setAttribute('aria-expanded',String(o));var nar=window.innerWidth<1000;if(o){if(nar)openBox(false,true);$('#scrim').hidden=!nar}else{$('#scrim').hidden=true;if(nar&&!store.get('uihs.boxclosed',0))openBox(true,true)}}
   $('#menuBtn').addEventListener('click',function(){openSide(!$('#side').classList.contains('open'))});
   $('#sideClose').addEventListener('click',function(){openSide(false)});
-  $('#scrim').addEventListener('click',function(){openBox(false);openSide(false)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('#box').hidden)openBox(false);openSide(false)}});
+  $('#scrim').addEventListener('click',function(){openSide(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')openSide(false)});
   $('#clearBox').addEventListener('click',function(){state.box=[];saveBox()});
   $('#copyAll').addEventListener('click',function(){
     var t=$('#boxCode');
