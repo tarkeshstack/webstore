@@ -1,0 +1,1794 @@
+{
+ "version": 1,
+ "name": "UI Hardware Store API",
+ "themeDefaults": {
+  "color": "#F2B705",
+  "ink": "#141E27",
+  "radius": 8,
+  "mode": "light"
+ },
+ "colors": [
+  {
+   "name": "Hi-vis yellow",
+   "accent": "#F2B705",
+   "ink": "#141E27"
+  },
+  {
+   "name": "Steel blue",
+   "accent": "#2F6FB5",
+   "ink": "#FFFFFF"
+  },
+  {
+   "name": "Signal red",
+   "accent": "#D43B2B",
+   "ink": "#FFFFFF"
+  },
+  {
+   "name": "Forest green",
+   "accent": "#1E8A57",
+   "ink": "#FFFFFF"
+  },
+  {
+   "name": "Violet",
+   "accent": "#6A4FD6",
+   "ink": "#FFFFFF"
+  },
+  {
+   "name": "Safety orange",
+   "accent": "#F4701E",
+   "ink": "#141E27"
+  },
+  {
+   "name": "Graphite",
+   "accent": "#222B35",
+   "ink": "#FFFFFF"
+  }
+ ],
+ "modes": [
+  "light",
+  "dark"
+ ],
+ "radius": {
+  "sharp": 2,
+  "soft": 8,
+  "round": 16
+ },
+ "groups": [
+  {
+   "id": "buttons",
+   "code": "BTN",
+   "name": "Buttons"
+  },
+  {
+   "id": "inputs",
+   "code": "INP",
+   "name": "Text inputs"
+  },
+  {
+   "id": "choices",
+   "code": "CHC",
+   "name": "Radios and checkboxes"
+  },
+  {
+   "id": "sliders",
+   "code": "SLD",
+   "name": "Sliders and carousels"
+  },
+  {
+   "id": "clocks",
+   "code": "CLK",
+   "name": "Clocks and time"
+  },
+  {
+   "id": "payments",
+   "code": "PAY",
+   "name": "Payment gateway"
+  },
+  {
+   "id": "navigation",
+   "code": "NAV",
+   "name": "Navigation"
+  },
+  {
+   "id": "cards",
+   "code": "CRD",
+   "name": "Cards"
+  },
+  {
+   "id": "feedback",
+   "code": "FBK",
+   "name": "Alerts and loaders"
+  },
+  {
+   "id": "data",
+   "code": "DAT",
+   "name": "Data and lists"
+  },
+  {
+   "id": "forms",
+   "code": "FRM",
+   "name": "Auth and forms"
+  },
+  {
+   "id": "sections",
+   "code": "SEC",
+   "name": "Page sections"
+  },
+  {
+   "id": "landing",
+   "code": "LND",
+   "name": "Landing pages"
+  },
+  {
+   "id": "home",
+   "code": "HOM",
+   "name": "Home designs"
+  },
+  {
+   "id": "ecommerce",
+   "code": "ECM",
+   "name": "E-commerce pages"
+  },
+  {
+   "id": "mobile",
+   "code": "MOB",
+   "name": "Mobile screens"
+  }
+ ],
+ "components": [
+  {
+   "code": "BTN-01",
+   "group": "buttons",
+   "groupName": "Buttons",
+   "bin": "Solid",
+   "name": "Solid, four sizes",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/BTN-01.json"
+  },
+  {
+   "code": "BTN-02",
+   "group": "buttons",
+   "groupName": "Buttons",
+   "bin": "Solid",
+   "name": "Outline, ghost and link",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/BTN-02.json"
+  },
+  {
+   "code": "BTN-03",
+   "group": "buttons",
+   "groupName": "Buttons",
+   "bin": "Solid",
+   "name": "Soft tint, four moods",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/BTN-03.json"
+  },
+  {
+   "code": "BTN-04",
+   "group": "buttons",
+   "groupName": "Buttons",
+   "bin": "Shaped",
+   "name": "Pill with sliding arrow",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/BTN-04.json"
+  },
+  {
+   "code": "BTN-05",
+   "group": "buttons",
+   "groupName": "Buttons",
+   "bin": "Shaped",
+   "name": "3D press",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/BTN-05.json"
+  },
+  {
+   "code": "BTN-06",
+   "group": "buttons",
+   "groupName": "Buttons",
+   "bin": "Shaped",
+   "name": "Sweep fill on hover",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/BTN-06.json"
+  },
+  {
+   "code": "BTN-07",
+   "group": "buttons",
+   "groupName": "Buttons",
+   "bin": "Stateful",
+   "name": "Loading and saved",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/BTN-07.json"
+  },
+  {
+   "code": "BTN-08",
+   "group": "buttons",
+   "groupName": "Buttons",
+   "bin": "Stateful",
+   "name": "Icon buttons",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/BTN-08.json"
+  },
+  {
+   "code": "BTN-09",
+   "group": "buttons",
+   "groupName": "Buttons",
+   "bin": "Stateful",
+   "name": "Split button with menu",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/BTN-09.json"
+  },
+  {
+   "code": "BTN-10",
+   "group": "buttons",
+   "groupName": "Buttons",
+   "bin": "Shaped",
+   "name": "Floating action buttons",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/BTN-10.json"
+  },
+  {
+   "code": "INP-01",
+   "group": "inputs",
+   "groupName": "Text inputs",
+   "bin": "Text fields",
+   "name": "Outlined with helper text",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/INP-01.json"
+  },
+  {
+   "code": "INP-02",
+   "group": "inputs",
+   "groupName": "Text inputs",
+   "bin": "Text fields",
+   "name": "Floating label",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/INP-02.json"
+  },
+  {
+   "code": "INP-03",
+   "group": "inputs",
+   "groupName": "Text inputs",
+   "bin": "Text fields",
+   "name": "Underline only",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/INP-03.json"
+  },
+  {
+   "code": "INP-04",
+   "group": "inputs",
+   "groupName": "Text inputs",
+   "bin": "Text fields",
+   "name": "Filled with icon",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/INP-04.json"
+  },
+  {
+   "code": "INP-05",
+   "group": "inputs",
+   "groupName": "Text inputs",
+   "bin": "Search",
+   "name": "Search bar with clear button",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/INP-05.json"
+  },
+  {
+   "code": "INP-06",
+   "group": "inputs",
+   "groupName": "Text inputs",
+   "bin": "Secure",
+   "name": "Password with show and strength",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/INP-06.json"
+  },
+  {
+   "code": "INP-07",
+   "group": "inputs",
+   "groupName": "Text inputs",
+   "bin": "Secure",
+   "name": "OTP code boxes",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/INP-07.json"
+  },
+  {
+   "code": "INP-08",
+   "group": "inputs",
+   "groupName": "Text inputs",
+   "bin": "Text areas",
+   "name": "Textarea with counter",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/INP-08.json"
+  },
+  {
+   "code": "INP-09",
+   "group": "inputs",
+   "groupName": "Text inputs",
+   "bin": "Numbers",
+   "name": "Quantity stepper",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/INP-09.json"
+  },
+  {
+   "code": "INP-10",
+   "group": "inputs",
+   "groupName": "Text inputs",
+   "bin": "Text fields",
+   "name": "Validation states",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/INP-10.json"
+  },
+  {
+   "code": "INP-11",
+   "group": "inputs",
+   "groupName": "Text inputs",
+   "bin": "Text fields",
+   "name": "Phone number with country code",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/INP-11.json"
+  },
+  {
+   "code": "INP-12",
+   "group": "inputs",
+   "groupName": "Text inputs",
+   "bin": "Pickers",
+   "name": "Tag input",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/INP-12.json"
+  },
+  {
+   "code": "INP-13",
+   "group": "inputs",
+   "groupName": "Text inputs",
+   "bin": "Pickers",
+   "name": "File drop zone",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/INP-13.json"
+  },
+  {
+   "code": "INP-14",
+   "group": "inputs",
+   "groupName": "Text inputs",
+   "bin": "Pickers",
+   "name": "Custom dropdown",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/INP-14.json"
+  },
+  {
+   "code": "CHC-01",
+   "group": "choices",
+   "groupName": "Radios and checkboxes",
+   "bin": "Radio buttons",
+   "name": "Classic dot radio",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/CHC-01.json"
+  },
+  {
+   "code": "CHC-02",
+   "group": "choices",
+   "groupName": "Radios and checkboxes",
+   "bin": "Radio buttons",
+   "name": "Plan cards",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/CHC-02.json"
+  },
+  {
+   "code": "CHC-03",
+   "group": "choices",
+   "groupName": "Radios and checkboxes",
+   "bin": "Radio buttons",
+   "name": "Segmented control",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/CHC-03.json"
+  },
+  {
+   "code": "CHC-04",
+   "group": "choices",
+   "groupName": "Radios and checkboxes",
+   "bin": "Radio buttons",
+   "name": "Filter chips",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/CHC-04.json"
+  },
+  {
+   "code": "CHC-05",
+   "group": "choices",
+   "groupName": "Radios and checkboxes",
+   "bin": "Radio buttons",
+   "name": "Tiles with icon and price",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/CHC-05.json"
+  },
+  {
+   "code": "CHC-06",
+   "group": "choices",
+   "groupName": "Radios and checkboxes",
+   "bin": "Radio buttons",
+   "name": "Star rating",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/CHC-06.json"
+  },
+  {
+   "code": "CHC-07",
+   "group": "choices",
+   "groupName": "Radios and checkboxes",
+   "bin": "Radio buttons",
+   "name": "Color swatches",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/CHC-07.json"
+  },
+  {
+   "code": "CHC-08",
+   "group": "choices",
+   "groupName": "Radios and checkboxes",
+   "bin": "Radio buttons",
+   "name": "Size selector",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/CHC-08.json"
+  },
+  {
+   "code": "CHC-09",
+   "group": "choices",
+   "groupName": "Radios and checkboxes",
+   "bin": "Checkboxes",
+   "name": "Classic square tick",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/CHC-09.json"
+  },
+  {
+   "code": "CHC-10",
+   "group": "choices",
+   "groupName": "Radios and checkboxes",
+   "bin": "Checkboxes",
+   "name": "To-do with strike-through",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/CHC-10.json"
+  },
+  {
+   "code": "CHC-11",
+   "group": "choices",
+   "groupName": "Radios and checkboxes",
+   "bin": "Checkboxes",
+   "name": "Multi-select chips",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/CHC-11.json"
+  },
+  {
+   "code": "CHC-12",
+   "group": "choices",
+   "groupName": "Radios and checkboxes",
+   "bin": "Checkboxes",
+   "name": "Add-on cards with price",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/CHC-12.json"
+  },
+  {
+   "code": "CHC-13",
+   "group": "choices",
+   "groupName": "Radios and checkboxes",
+   "bin": "Checkboxes",
+   "name": "Select all with indeterminate",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/CHC-13.json"
+  },
+  {
+   "code": "CHC-14",
+   "group": "choices",
+   "groupName": "Radios and checkboxes",
+   "bin": "Switches",
+   "name": "Round toggle",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/CHC-14.json"
+  },
+  {
+   "code": "CHC-15",
+   "group": "choices",
+   "groupName": "Radios and checkboxes",
+   "bin": "Switches",
+   "name": "Square toggle with ON and OFF",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/CHC-15.json"
+  },
+  {
+   "code": "CHC-16",
+   "group": "choices",
+   "groupName": "Radios and checkboxes",
+   "bin": "Switches",
+   "name": "Day and night switch",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/CHC-16.json"
+  },
+  {
+   "code": "CHC-17",
+   "group": "choices",
+   "groupName": "Radios and checkboxes",
+   "bin": "Switches",
+   "name": "Settings list with switches",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/CHC-17.json"
+  },
+  {
+   "code": "SLD-01",
+   "group": "sliders",
+   "groupName": "Sliders and carousels",
+   "bin": "Range sliders",
+   "name": "Basic with live value",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/SLD-01.json"
+  },
+  {
+   "code": "SLD-02",
+   "group": "sliders",
+   "groupName": "Sliders and carousels",
+   "bin": "Range sliders",
+   "name": "Value bubble above the thumb",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/SLD-02.json"
+  },
+  {
+   "code": "SLD-03",
+   "group": "sliders",
+   "groupName": "Sliders and carousels",
+   "bin": "Range sliders",
+   "name": "Dual handle price range",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/SLD-03.json"
+  },
+  {
+   "code": "SLD-04",
+   "group": "sliders",
+   "groupName": "Sliders and carousels",
+   "bin": "Range sliders",
+   "name": "Stepped with tick marks",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/SLD-04.json"
+  },
+  {
+   "code": "SLD-05",
+   "group": "sliders",
+   "groupName": "Sliders and carousels",
+   "bin": "Range sliders",
+   "name": "Volume with icons",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/SLD-05.json"
+  },
+  {
+   "code": "SLD-06",
+   "group": "sliders",
+   "groupName": "Sliders and carousels",
+   "bin": "Range sliders",
+   "name": "Hue slider with preview",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/SLD-06.json"
+  },
+  {
+   "code": "SLD-07",
+   "group": "sliders",
+   "groupName": "Sliders and carousels",
+   "bin": "Range sliders",
+   "name": "Big pill control",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/SLD-07.json"
+  },
+  {
+   "code": "SLD-08",
+   "group": "sliders",
+   "groupName": "Sliders and carousels",
+   "bin": "Carousels",
+   "name": "Scroll-snap card row",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/SLD-08.json"
+  },
+  {
+   "code": "SLD-09",
+   "group": "sliders",
+   "groupName": "Sliders and carousels",
+   "bin": "Carousels",
+   "name": "Fade slideshow with dots",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/SLD-09.json"
+  },
+  {
+   "code": "SLD-10",
+   "group": "sliders",
+   "groupName": "Sliders and carousels",
+   "bin": "Carousels",
+   "name": "Testimonial slider with progress",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/SLD-10.json"
+  },
+  {
+   "code": "SLD-11",
+   "group": "sliders",
+   "groupName": "Sliders and carousels",
+   "bin": "Carousels",
+   "name": "Before and after compare",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/SLD-11.json"
+  },
+  {
+   "code": "SLD-12",
+   "group": "sliders",
+   "groupName": "Sliders and carousels",
+   "bin": "Carousels",
+   "name": "Stacked cards you click through",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/SLD-12.json"
+  },
+  {
+   "code": "CLK-01",
+   "group": "clocks",
+   "groupName": "Clocks and time",
+   "bin": "Clocks",
+   "name": "Analog clock",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/CLK-01.json"
+  },
+  {
+   "code": "CLK-02",
+   "group": "clocks",
+   "groupName": "Clocks and time",
+   "bin": "Clocks",
+   "name": "Digital clock with date",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/CLK-02.json"
+  },
+  {
+   "code": "CLK-03",
+   "group": "clocks",
+   "groupName": "Clocks and time",
+   "bin": "Clocks",
+   "name": "Flip clock",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/CLK-03.json"
+  },
+  {
+   "code": "CLK-04",
+   "group": "clocks",
+   "groupName": "Clocks and time",
+   "bin": "Clocks",
+   "name": "Time in words",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/CLK-04.json"
+  },
+  {
+   "code": "CLK-05",
+   "group": "clocks",
+   "groupName": "Clocks and time",
+   "bin": "Timers",
+   "name": "Countdown to next New Year",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/CLK-05.json"
+  },
+  {
+   "code": "CLK-06",
+   "group": "clocks",
+   "groupName": "Clocks and time",
+   "bin": "Timers",
+   "name": "Stopwatch with laps",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/CLK-06.json"
+  },
+  {
+   "code": "CLK-07",
+   "group": "clocks",
+   "groupName": "Clocks and time",
+   "bin": "Clocks",
+   "name": "World clocks",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/CLK-07.json"
+  },
+  {
+   "code": "CLK-08",
+   "group": "clocks",
+   "groupName": "Clocks and time",
+   "bin": "Pickers",
+   "name": "Month calendar",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/CLK-08.json"
+  },
+  {
+   "code": "CLK-09",
+   "group": "clocks",
+   "groupName": "Clocks and time",
+   "bin": "Pickers",
+   "name": "Time picker columns",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/CLK-09.json"
+  },
+  {
+   "code": "CLK-10",
+   "group": "clocks",
+   "groupName": "Clocks and time",
+   "bin": "Timers",
+   "name": "Pomodoro ring",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/CLK-10.json"
+  },
+  {
+   "code": "PAY-01",
+   "group": "payments",
+   "groupName": "Payment gateway",
+   "bin": "Card entry",
+   "name": "Card form with live preview",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/PAY-01.json"
+  },
+  {
+   "code": "PAY-02",
+   "group": "payments",
+   "groupName": "Payment gateway",
+   "bin": "Method pickers",
+   "name": "Payment method accordion",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/PAY-02.json"
+  },
+  {
+   "code": "PAY-03",
+   "group": "payments",
+   "groupName": "Payment gateway",
+   "bin": "Method pickers",
+   "name": "UPI and QR payment",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/PAY-03.json"
+  },
+  {
+   "code": "PAY-04",
+   "group": "payments",
+   "groupName": "Payment gateway",
+   "bin": "Method pickers",
+   "name": "Net banking grid",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/PAY-04.json"
+  },
+  {
+   "code": "PAY-05",
+   "group": "payments",
+   "groupName": "Payment gateway",
+   "bin": "Order screen",
+   "name": "Order summary with coupon",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/PAY-05.json"
+  },
+  {
+   "code": "PAY-06",
+   "group": "payments",
+   "groupName": "Payment gateway",
+   "bin": "Method pickers",
+   "name": "Saved cards with CVV prompt",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/PAY-06.json"
+  },
+  {
+   "code": "PAY-07",
+   "group": "payments",
+   "groupName": "Payment gateway",
+   "bin": "Result screens",
+   "name": "Payment successful",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/PAY-07.json"
+  },
+  {
+   "code": "PAY-08",
+   "group": "payments",
+   "groupName": "Payment gateway",
+   "bin": "Result screens",
+   "name": "Payment failed",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/PAY-08.json"
+  },
+  {
+   "code": "PAY-09",
+   "group": "payments",
+   "groupName": "Payment gateway",
+   "bin": "Card entry",
+   "name": "Bank OTP with resend timer",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/PAY-09.json"
+  },
+  {
+   "code": "PAY-10",
+   "group": "payments",
+   "groupName": "Payment gateway",
+   "bin": "Method pickers",
+   "name": "Pay in installments",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/PAY-10.json"
+  },
+  {
+   "code": "PAY-11",
+   "group": "payments",
+   "groupName": "Payment gateway",
+   "bin": "Method pickers",
+   "name": "Amount picker for donations",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/PAY-11.json"
+  },
+  {
+   "code": "PAY-12",
+   "group": "payments",
+   "groupName": "Payment gateway",
+   "bin": "Method pickers",
+   "name": "Express checkout buttons",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/PAY-12.json"
+  },
+  {
+   "code": "NAV-01",
+   "group": "navigation",
+   "groupName": "Navigation",
+   "bin": "Navbars",
+   "name": "Top bar with call to action",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/NAV-01.json"
+  },
+  {
+   "code": "NAV-02",
+   "group": "navigation",
+   "groupName": "Navigation",
+   "bin": "Navbars",
+   "name": "Centered logo with icons",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/NAV-02.json"
+  },
+  {
+   "code": "NAV-03",
+   "group": "navigation",
+   "groupName": "Navigation",
+   "bin": "Navbars",
+   "name": "Mobile bar with hamburger menu",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/NAV-03.json"
+  },
+  {
+   "code": "NAV-04",
+   "group": "navigation",
+   "groupName": "Navigation",
+   "bin": "Side menus",
+   "name": "Dashboard sidebar",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/NAV-04.json"
+  },
+  {
+   "code": "NAV-05",
+   "group": "navigation",
+   "groupName": "Navigation",
+   "bin": "Tabs",
+   "name": "Underline tabs",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/NAV-05.json"
+  },
+  {
+   "code": "NAV-06",
+   "group": "navigation",
+   "groupName": "Navigation",
+   "bin": "Tabs",
+   "name": "Pill tabs",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/NAV-06.json"
+  },
+  {
+   "code": "NAV-07",
+   "group": "navigation",
+   "groupName": "Navigation",
+   "bin": "Wayfinding",
+   "name": "Breadcrumbs",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/NAV-07.json"
+  },
+  {
+   "code": "NAV-08",
+   "group": "navigation",
+   "groupName": "Navigation",
+   "bin": "Wayfinding",
+   "name": "Pagination",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/NAV-08.json"
+  },
+  {
+   "code": "NAV-09",
+   "group": "navigation",
+   "groupName": "Navigation",
+   "bin": "Navbars",
+   "name": "Mobile bottom tab bar",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/NAV-09.json"
+  },
+  {
+   "code": "NAV-10",
+   "group": "navigation",
+   "groupName": "Navigation",
+   "bin": "Side menus",
+   "name": "Accordion menu",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/NAV-10.json"
+  },
+  {
+   "code": "CRD-01",
+   "group": "cards",
+   "groupName": "Cards",
+   "bin": "Cards",
+   "name": "Product card",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/CRD-01.json"
+  },
+  {
+   "code": "CRD-02",
+   "group": "cards",
+   "groupName": "Cards",
+   "bin": "Cards",
+   "name": "Profile card",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/CRD-02.json"
+  },
+  {
+   "code": "CRD-03",
+   "group": "cards",
+   "groupName": "Cards",
+   "bin": "Cards",
+   "name": "Pricing card",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/CRD-03.json"
+  },
+  {
+   "code": "CRD-04",
+   "group": "cards",
+   "groupName": "Cards",
+   "bin": "Cards",
+   "name": "Stat cards",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/CRD-04.json"
+  },
+  {
+   "code": "CRD-05",
+   "group": "cards",
+   "groupName": "Cards",
+   "bin": "Cards",
+   "name": "Testimonial card",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/CRD-05.json"
+  },
+  {
+   "code": "CRD-06",
+   "group": "cards",
+   "groupName": "Cards",
+   "bin": "Cards",
+   "name": "Blog post card",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/CRD-06.json"
+  },
+  {
+   "code": "FBK-01",
+   "group": "feedback",
+   "groupName": "Alerts and loaders",
+   "bin": "Messages",
+   "name": "Inline alerts",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/FBK-01.json"
+  },
+  {
+   "code": "FBK-02",
+   "group": "feedback",
+   "groupName": "Alerts and loaders",
+   "bin": "Messages",
+   "name": "Toast notification",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/FBK-02.json"
+  },
+  {
+   "code": "FBK-03",
+   "group": "feedback",
+   "groupName": "Alerts and loaders",
+   "bin": "Messages",
+   "name": "Modal dialog",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/FBK-03.json"
+  },
+  {
+   "code": "FBK-04",
+   "group": "feedback",
+   "groupName": "Alerts and loaders",
+   "bin": "Status",
+   "name": "Badges and tags",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/FBK-04.json"
+  },
+  {
+   "code": "FBK-05",
+   "group": "feedback",
+   "groupName": "Alerts and loaders",
+   "bin": "Status",
+   "name": "Progress bars",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/FBK-05.json"
+  },
+  {
+   "code": "FBK-06",
+   "group": "feedback",
+   "groupName": "Alerts and loaders",
+   "bin": "Loaders",
+   "name": "Spinners and dots",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/FBK-06.json"
+  },
+  {
+   "code": "FBK-07",
+   "group": "feedback",
+   "groupName": "Alerts and loaders",
+   "bin": "Loaders",
+   "name": "Skeleton loading card",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/FBK-07.json"
+  },
+  {
+   "code": "FBK-08",
+   "group": "feedback",
+   "groupName": "Alerts and loaders",
+   "bin": "Messages",
+   "name": "Tooltips",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/FBK-08.json"
+  },
+  {
+   "code": "FBK-09",
+   "group": "feedback",
+   "groupName": "Alerts and loaders",
+   "bin": "Messages",
+   "name": "Empty state",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/FBK-09.json"
+  },
+  {
+   "code": "DAT-01",
+   "group": "data",
+   "groupName": "Data and lists",
+   "bin": "Tables",
+   "name": "Orders table with status pills",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/DAT-01.json"
+  },
+  {
+   "code": "DAT-02",
+   "group": "data",
+   "groupName": "Data and lists",
+   "bin": "Lists",
+   "name": "List with avatars and actions",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/DAT-02.json"
+  },
+  {
+   "code": "DAT-03",
+   "group": "data",
+   "groupName": "Data and lists",
+   "bin": "Lists",
+   "name": "FAQ accordion",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/DAT-03.json"
+  },
+  {
+   "code": "DAT-04",
+   "group": "data",
+   "groupName": "Data and lists",
+   "bin": "Lists",
+   "name": "Vertical timeline",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/DAT-04.json"
+  },
+  {
+   "code": "DAT-05",
+   "group": "data",
+   "groupName": "Data and lists",
+   "bin": "Charts",
+   "name": "Bar chart",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/DAT-05.json"
+  },
+  {
+   "code": "DAT-06",
+   "group": "data",
+   "groupName": "Data and lists",
+   "bin": "Charts",
+   "name": "Donut chart with legend",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/DAT-06.json"
+  },
+  {
+   "code": "DAT-07",
+   "group": "data",
+   "groupName": "Data and lists",
+   "bin": "Charts",
+   "name": "Sparkline stat",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/DAT-07.json"
+  },
+  {
+   "code": "FRM-01",
+   "group": "forms",
+   "groupName": "Auth and forms",
+   "bin": "Sign in",
+   "name": "Login form",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/FRM-01.json"
+  },
+  {
+   "code": "FRM-02",
+   "group": "forms",
+   "groupName": "Auth and forms",
+   "bin": "Sign in",
+   "name": "Sign-up with password rules",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/FRM-02.json"
+  },
+  {
+   "code": "FRM-03",
+   "group": "forms",
+   "groupName": "Auth and forms",
+   "bin": "Contact",
+   "name": "Contact form",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/FRM-03.json"
+  },
+  {
+   "code": "FRM-04",
+   "group": "forms",
+   "groupName": "Auth and forms",
+   "bin": "Subscribe",
+   "name": "Newsletter signup",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/FRM-04.json"
+  },
+  {
+   "code": "FRM-05",
+   "group": "forms",
+   "groupName": "Auth and forms",
+   "bin": "Sign in",
+   "name": "Forgot password",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/FRM-05.json"
+  },
+  {
+   "code": "FRM-06",
+   "group": "forms",
+   "groupName": "Auth and forms",
+   "bin": "Address",
+   "name": "Shipping address form",
+   "fitWidth": 0,
+   "interactive": true,
+   "url": "components/FRM-06.json"
+  },
+  {
+   "code": "SEC-01",
+   "group": "sections",
+   "groupName": "Page sections",
+   "bin": "Heroes",
+   "name": "Centered hero",
+   "fitWidth": 720,
+   "interactive": false,
+   "url": "components/SEC-01.json"
+  },
+  {
+   "code": "SEC-02",
+   "group": "sections",
+   "groupName": "Page sections",
+   "bin": "Heroes",
+   "name": "Split hero with image",
+   "fitWidth": 720,
+   "interactive": false,
+   "url": "components/SEC-02.json"
+  },
+  {
+   "code": "SEC-03",
+   "group": "sections",
+   "groupName": "Page sections",
+   "bin": "Content blocks",
+   "name": "Three-column features",
+   "fitWidth": 720,
+   "interactive": false,
+   "url": "components/SEC-03.json"
+  },
+  {
+   "code": "SEC-04",
+   "group": "sections",
+   "groupName": "Page sections",
+   "bin": "Content blocks",
+   "name": "Stats band and logo row",
+   "fitWidth": 720,
+   "interactive": false,
+   "url": "components/SEC-04.json"
+  },
+  {
+   "code": "SEC-05",
+   "group": "sections",
+   "groupName": "Page sections",
+   "bin": "Content blocks",
+   "name": "Call to action band",
+   "fitWidth": 720,
+   "interactive": false,
+   "url": "components/SEC-05.json"
+  },
+  {
+   "code": "SEC-06",
+   "group": "sections",
+   "groupName": "Page sections",
+   "bin": "Content blocks",
+   "name": "FAQ and reviews split",
+   "fitWidth": 720,
+   "interactive": false,
+   "url": "components/SEC-06.json"
+  },
+  {
+   "code": "SEC-07",
+   "group": "sections",
+   "groupName": "Page sections",
+   "bin": "Footers",
+   "name": "Simple footer",
+   "fitWidth": 720,
+   "interactive": false,
+   "url": "components/SEC-07.json"
+  },
+  {
+   "code": "SEC-08",
+   "group": "sections",
+   "groupName": "Page sections",
+   "bin": "Footers",
+   "name": "Multi-column footer",
+   "fitWidth": 720,
+   "interactive": false,
+   "url": "components/SEC-08.json"
+  },
+  {
+   "code": "LND-01",
+   "group": "landing",
+   "groupName": "Landing pages",
+   "bin": "Landing pages",
+   "name": "SaaS product landing",
+   "fitWidth": 720,
+   "interactive": false,
+   "url": "components/LND-01.json"
+  },
+  {
+   "code": "LND-02",
+   "group": "landing",
+   "groupName": "Landing pages",
+   "bin": "Landing pages",
+   "name": "Portfolio landing",
+   "fitWidth": 720,
+   "interactive": false,
+   "url": "components/LND-02.json"
+  },
+  {
+   "code": "LND-03",
+   "group": "landing",
+   "groupName": "Landing pages",
+   "bin": "Landing pages",
+   "name": "Restaurant landing",
+   "fitWidth": 720,
+   "interactive": false,
+   "url": "components/LND-03.json"
+  },
+  {
+   "code": "LND-04",
+   "group": "landing",
+   "groupName": "Landing pages",
+   "bin": "Landing pages",
+   "name": "Event landing with countdown",
+   "fitWidth": 720,
+   "interactive": false,
+   "url": "components/LND-04.json"
+  },
+  {
+   "code": "LND-05",
+   "group": "landing",
+   "groupName": "Landing pages",
+   "bin": "Landing pages",
+   "name": "App download landing",
+   "fitWidth": 720,
+   "interactive": false,
+   "url": "components/LND-05.json"
+  },
+  {
+   "code": "HOM-01",
+   "group": "home",
+   "groupName": "Home designs",
+   "bin": "Website homes",
+   "name": "Online store home",
+   "fitWidth": 720,
+   "interactive": false,
+   "url": "components/HOM-01.json"
+  },
+  {
+   "code": "HOM-02",
+   "group": "home",
+   "groupName": "Home designs",
+   "bin": "Website homes",
+   "name": "Magazine home",
+   "fitWidth": 720,
+   "interactive": false,
+   "url": "components/HOM-02.json"
+  },
+  {
+   "code": "HOM-03",
+   "group": "home",
+   "groupName": "Home designs",
+   "bin": "Website homes",
+   "name": "Studio home with big type",
+   "fitWidth": 720,
+   "interactive": false,
+   "url": "components/HOM-03.json"
+  },
+  {
+   "code": "HOM-04",
+   "group": "home",
+   "groupName": "Home designs",
+   "bin": "Website homes",
+   "name": "Dashboard home",
+   "fitWidth": 720,
+   "interactive": false,
+   "url": "components/HOM-04.json"
+  },
+  {
+   "code": "HOM-05",
+   "group": "home",
+   "groupName": "Home designs",
+   "bin": "App home screens",
+   "name": "Fitness app home",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/HOM-05.json"
+  },
+  {
+   "code": "HOM-06",
+   "group": "home",
+   "groupName": "Home designs",
+   "bin": "App home screens",
+   "name": "Banking app home",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/HOM-06.json"
+  },
+  {
+   "code": "HOM-07",
+   "group": "home",
+   "groupName": "Home designs",
+   "bin": "App home screens",
+   "name": "Food delivery home",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/HOM-07.json"
+  },
+  {
+   "code": "ECM-01",
+   "group": "ecommerce",
+   "groupName": "E-commerce pages",
+   "bin": "Shop pages",
+   "name": "Product listing with filters",
+   "fitWidth": 720,
+   "interactive": false,
+   "url": "components/ECM-01.json"
+  },
+  {
+   "code": "ECM-02",
+   "group": "ecommerce",
+   "groupName": "E-commerce pages",
+   "bin": "Shop pages",
+   "name": "Product detail page",
+   "fitWidth": 720,
+   "interactive": false,
+   "url": "components/ECM-02.json"
+  },
+  {
+   "code": "ECM-03",
+   "group": "ecommerce",
+   "groupName": "E-commerce pages",
+   "bin": "Shop pages",
+   "name": "Shopping cart page",
+   "fitWidth": 720,
+   "interactive": false,
+   "url": "components/ECM-03.json"
+  },
+  {
+   "code": "ECM-04",
+   "group": "ecommerce",
+   "groupName": "E-commerce pages",
+   "bin": "Shop pages",
+   "name": "Single-page checkout",
+   "fitWidth": 720,
+   "interactive": false,
+   "url": "components/ECM-04.json"
+  },
+  {
+   "code": "ECM-05",
+   "group": "ecommerce",
+   "groupName": "E-commerce pages",
+   "bin": "Shop pages",
+   "name": "Order confirmation",
+   "fitWidth": 720,
+   "interactive": false,
+   "url": "components/ECM-05.json"
+  },
+  {
+   "code": "ECM-06",
+   "group": "ecommerce",
+   "groupName": "E-commerce pages",
+   "bin": "Shop pages",
+   "name": "Order tracking",
+   "fitWidth": 720,
+   "interactive": false,
+   "url": "components/ECM-06.json"
+  },
+  {
+   "code": "MOB-01",
+   "group": "mobile",
+   "groupName": "Mobile screens",
+   "bin": "Phone screens",
+   "name": "Login screen",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/MOB-01.json"
+  },
+  {
+   "code": "MOB-02",
+   "group": "mobile",
+   "groupName": "Mobile screens",
+   "bin": "Phone screens",
+   "name": "Onboarding slide",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/MOB-02.json"
+  },
+  {
+   "code": "MOB-03",
+   "group": "mobile",
+   "groupName": "Mobile screens",
+   "bin": "Phone screens",
+   "name": "Chat screen",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/MOB-03.json"
+  },
+  {
+   "code": "MOB-04",
+   "group": "mobile",
+   "groupName": "Mobile screens",
+   "bin": "Phone screens",
+   "name": "Settings screen",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/MOB-04.json"
+  },
+  {
+   "code": "MOB-05",
+   "group": "mobile",
+   "groupName": "Mobile screens",
+   "bin": "Phone screens",
+   "name": "Profile screen",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/MOB-05.json"
+  },
+  {
+   "code": "MOB-06",
+   "group": "mobile",
+   "groupName": "Mobile screens",
+   "bin": "Phone screens",
+   "name": "Bottom sheet",
+   "fitWidth": 0,
+   "interactive": false,
+   "url": "components/MOB-06.json"
+  }
+ ],
+ "templates": [
+  {
+   "id": "saas",
+   "name": "SaaS Startup Kit",
+   "category": "Business",
+   "kind": "Starter kit",
+   "count": 7,
+   "url": "templates/saas.json"
+  },
+  {
+   "id": "saasfull",
+   "name": "SaaS Landing Page",
+   "category": "Business",
+   "kind": "Full page",
+   "count": 1,
+   "url": "templates/saasfull.json"
+  },
+  {
+   "id": "portfolio",
+   "name": "Portfolio Kit",
+   "category": "Business",
+   "kind": "Starter kit",
+   "count": 6,
+   "url": "templates/portfolio.json"
+  },
+  {
+   "id": "portfoliofull",
+   "name": "Portfolio Landing Page",
+   "category": "Business",
+   "kind": "Full page",
+   "count": 1,
+   "url": "templates/portfoliofull.json"
+  },
+  {
+   "id": "restaurant",
+   "name": "Restaurant Kit",
+   "category": "Business",
+   "kind": "Starter kit",
+   "count": 6,
+   "url": "templates/restaurant.json"
+  },
+  {
+   "id": "restaurantfull",
+   "name": "Restaurant Landing Page",
+   "category": "Business",
+   "kind": "Full page",
+   "count": 1,
+   "url": "templates/restaurantfull.json"
+  },
+  {
+   "id": "contact",
+   "name": "Contact and FAQ Page",
+   "category": "Business",
+   "kind": "Starter kit",
+   "count": 4,
+   "url": "templates/contact.json"
+  },
+  {
+   "id": "shop",
+   "name": "Online Shop Kit",
+   "category": "Shop",
+   "kind": "Starter kit",
+   "count": 6,
+   "url": "templates/shop.json"
+  },
+  {
+   "id": "storehome",
+   "name": "Online Store Home",
+   "category": "Shop",
+   "kind": "Full page",
+   "count": 1,
+   "url": "templates/storehome.json"
+  },
+  {
+   "id": "listing",
+   "name": "Product Listing",
+   "category": "Shop",
+   "kind": "Starter kit",
+   "count": 3,
+   "url": "templates/listing.json"
+  },
+  {
+   "id": "pdp",
+   "name": "Product Detail Page",
+   "category": "Shop",
+   "kind": "Starter kit",
+   "count": 3,
+   "url": "templates/pdp.json"
+  },
+  {
+   "id": "checkout",
+   "name": "Cart and Checkout",
+   "category": "Shop",
+   "kind": "Full page",
+   "count": 2,
+   "url": "templates/checkout.json"
+  },
+  {
+   "id": "orders",
+   "name": "Order Confirmation and Tracking",
+   "category": "Shop",
+   "kind": "Full page",
+   "count": 2,
+   "url": "templates/orders.json"
+  },
+  {
+   "id": "magazine",
+   "name": "Magazine Home",
+   "category": "Content",
+   "kind": "Full page",
+   "count": 3,
+   "url": "templates/magazine.json"
+  },
+  {
+   "id": "studio",
+   "name": "Studio Home",
+   "category": "Content",
+   "kind": "Full page",
+   "count": 1,
+   "url": "templates/studio.json"
+  },
+  {
+   "id": "dash",
+   "name": "Dashboard Home",
+   "category": "Content",
+   "kind": "Full page",
+   "count": 1,
+   "url": "templates/dash.json"
+  },
+  {
+   "id": "signin",
+   "name": "Sign-in Pack",
+   "category": "Account",
+   "kind": "Starter kit",
+   "count": 3,
+   "url": "templates/signin.json"
+  },
+  {
+   "id": "payflow",
+   "name": "Payment Flow",
+   "category": "Account",
+   "kind": "Starter kit",
+   "count": 3,
+   "url": "templates/payflow.json"
+  },
+  {
+   "id": "event",
+   "name": "Event Page",
+   "category": "Events and apps",
+   "kind": "Starter kit",
+   "count": 4,
+   "url": "templates/event.json"
+  },
+  {
+   "id": "app",
+   "name": "App Download Page",
+   "category": "Events and apps",
+   "kind": "Full page",
+   "count": 1,
+   "url": "templates/app.json"
+  }
+ ],
+ "combos": [
+  {
+   "id": "launch",
+   "name": "Launch combo",
+   "description": "Product page, sign-in screens and a contact page.",
+   "templates": [
+    "saas",
+    "signin",
+    "contact"
+   ]
+  },
+  {
+   "id": "shopbox",
+   "name": "Shop in a box",
+   "description": "Shop home, product page, cart and checkout, order pages.",
+   "templates": [
+    "shop",
+    "pdp",
+    "checkout",
+    "orders"
+   ]
+  },
+  {
+   "id": "creator",
+   "name": "Creator combo",
+   "description": "Portfolio, magazine home and a contact page.",
+   "templates": [
+    "portfolio",
+    "magazine",
+    "contact"
+   ]
+  },
+  {
+   "id": "venue",
+   "name": "Restaurant and events",
+   "description": "Restaurant page plus an event page.",
+   "templates": [
+    "restaurant",
+    "event"
+   ]
+  }
+ ]
+}

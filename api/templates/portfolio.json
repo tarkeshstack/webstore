@@ -1,0 +1,15 @@
+{
+ "id": "portfolio",
+ "name": "Portfolio Kit",
+ "category": "Business",
+ "kind": "Starter kit",
+ "description": "Split hero, feature grid, testimonial, contact form and footer for freelancers and studios.",
+ "components": [
+  "NAV-02",
+  "SEC-02",
+  "SEC-03",
+  "CRD-05",
+  "FRM-03",
+  "SEC-07"
+ ]
+}

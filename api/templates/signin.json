@@ -1,0 +1,12 @@
+{
+ "id": "signin",
+ "name": "Sign-in Pack",
+ "category": "Account",
+ "kind": "Starter kit",
+ "description": "Login, sign-up with password rules and forgot password.",
+ "components": [
+  "FRM-01",
+  "FRM-02",
+  "FRM-05"
+ ]
+}

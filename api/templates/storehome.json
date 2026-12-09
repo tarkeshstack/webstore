@@ -1,0 +1,10 @@
+{
+ "id": "storehome",
+ "name": "Online Store Home",
+ "category": "Shop",
+ "kind": "Full page",
+ "description": "A complete ready-made shop home page.",
+ "components": [
+  "HOM-01"
+ ]
+}

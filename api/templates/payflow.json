@@ -1,0 +1,12 @@
+{
+ "id": "payflow",
+ "name": "Payment Flow",
+ "category": "Account",
+ "kind": "Starter kit",
+ "description": "Order summary with coupon, card form with live preview and a success screen.",
+ "components": [
+  "PAY-05",
+  "PAY-01",
+  "PAY-07"
+ ]
+}

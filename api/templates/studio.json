@@ -1,0 +1,10 @@
+{
+ "id": "studio",
+ "name": "Studio Home",
+ "category": "Content",
+ "kind": "Full page",
+ "description": "Big-type home page for a studio or agency.",
+ "components": [
+  "HOM-03"
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "id": "dash",
+ "name": "Dashboard Home",
+ "category": "Content",
+ "kind": "Full page",
+ "description": "Stats, charts and activity in a ready-made dashboard.",
+ "components": [
+  "HOM-04"
+ ]
+}

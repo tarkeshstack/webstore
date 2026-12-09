@@ -1,0 +1,10 @@
+{
+ "id": "restaurantfull",
+ "name": "Restaurant Landing Page",
+ "category": "Business",
+ "kind": "Full page",
+ "description": "A complete ready-made restaurant page.",
+ "components": [
+  "LND-03"
+ ]
+}

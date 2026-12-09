@@ -1,0 +1,12 @@
+{
+ "id": "magazine",
+ "name": "Magazine Home",
+ "category": "Content",
+ "kind": "Full page",
+ "description": "A complete ready-made magazine home with a newsletter signup and footer.",
+ "components": [
+  "HOM-02",
+  "FRM-04",
+  "SEC-08"
+ ]
+}

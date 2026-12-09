@@ -1,0 +1,11 @@
+{
+ "id": "orders",
+ "name": "Order Confirmation and Tracking",
+ "category": "Shop",
+ "kind": "Full page",
+ "description": "The thank-you page and the order tracking page.",
+ "components": [
+  "ECM-05",
+  "ECM-06"
+ ]
+}

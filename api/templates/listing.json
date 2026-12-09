@@ -1,0 +1,12 @@
+{
+ "id": "listing",
+ "name": "Product Listing",
+ "category": "Shop",
+ "kind": "Starter kit",
+ "description": "Category page with filters and a product grid, wrapped in a header and footer.",
+ "components": [
+  "NAV-02",
+  "ECM-01",
+  "SEC-08"
+ ]
+}

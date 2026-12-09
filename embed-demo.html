@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Embed demo</title>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-K02LBB6RQ4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-K02LBB6RQ4');</script>
+<style>body{margin:0;font:15px/1.5 system-ui,sans-serif;background:#fff;color:#111}main{max-width:980px;margin:0 auto;padding:20px}h1{font-size:26px}h2{margin:30px 0 6px;font-size:18px}pre{background:#f3f4f6;padding:12px;border-radius:8px;overflow:auto;font-size:13px}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.box{border:1px solid #d5dbe3;border-radius:10px;overflow:hidden}a{color:#2f6fb5}</style></head><body><main>
+<h1>Embed UI Hardware components in any site</h1>
+<p>Add one script, then place a <code>div</code> where you want a component or a whole page. <a href="api/index.json">Open the JSON catalogue</a>.</p>
+<pre>&lt;script src="https://webstore.solutions/embed.js" defer&gt;&lt;/script&gt;
+&lt;div data-ui-component="BTN-01" data-color="blue"&gt;&lt;/div&gt;
+&lt;div data-ui-page="saas" data-color="green" data-mode="dark"&gt;&lt;/div&gt;</pre>
+<h2>Components (colour, mode and corners are options)</h2>
+<div class="row">
+<div class="box"><div data-ui-component="BTN-01" data-color="blue"></div></div>
+<div class="box"><div data-ui-component="CRD-01" data-color="red" data-radius="round"></div></div>
+<div class="box"><div data-ui-component="BTN-02" data-color="green" data-mode="dark"></div></div>
+</div>
+<h2>A whole template</h2>
+<div class="box"><div data-ui-page="contact" data-color="violet"></div></div>
+<h2>Fetch the data yourself</h2>
+<pre id="out">loading...</pre>
+</main>
+<script src="embed.js"></script>
+<script>UIHardware.catalog().then(function(c){document.getElementById('out').textContent=c.components.length+' components, '+c.templates.length+' templates. First: '+c.components[0].code+' '+c.components[0].name})</script>
+</body></html>

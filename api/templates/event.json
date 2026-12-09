@@ -1,0 +1,13 @@
+{
+ "id": "event",
+ "name": "Event Page",
+ "category": "Events and apps",
+ "kind": "Starter kit",
+ "description": "Event landing page with countdown, newsletter signup and footer.",
+ "components": [
+  "NAV-01",
+  "LND-04",
+  "FRM-04",
+  "SEC-07"
+ ]
+}

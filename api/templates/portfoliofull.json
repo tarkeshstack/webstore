@@ -1,0 +1,10 @@
+{
+ "id": "portfoliofull",
+ "name": "Portfolio Landing Page",
+ "category": "Business",
+ "kind": "Full page",
+ "description": "A complete ready-made portfolio page.",
+ "components": [
+  "LND-02"
+ ]
+}

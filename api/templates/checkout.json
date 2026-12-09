@@ -1,0 +1,11 @@
+{
+ "id": "checkout",
+ "name": "Cart and Checkout",
+ "category": "Shop",
+ "kind": "Full page",
+ "description": "Shopping cart followed by single-page checkout.",
+ "components": [
+  "ECM-03",
+  "ECM-04"
+ ]
+}

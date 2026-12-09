@@ -1,0 +1,13 @@
+{
+ "id": "contact",
+ "name": "Contact and FAQ Page",
+ "category": "Business",
+ "kind": "Starter kit",
+ "description": "Top bar, contact form, FAQ accordion and footer.",
+ "components": [
+  "NAV-01",
+  "FRM-03",
+  "DAT-03",
+  "SEC-07"
+ ]
+}

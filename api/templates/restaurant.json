@@ -1,0 +1,15 @@
+{
+ "id": "restaurant",
+ "name": "Restaurant Kit",
+ "category": "Business",
+ "kind": "Starter kit",
+ "description": "Hero, highlights, reviews and FAQ, booking contact form and footer.",
+ "components": [
+  "NAV-01",
+  "SEC-02",
+  "SEC-03",
+  "SEC-06",
+  "FRM-03",
+  "SEC-07"
+ ]
+}

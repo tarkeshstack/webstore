@@ -1,0 +1,10 @@
+{
+ "id": "app",
+ "name": "App Download Page",
+ "category": "Events and apps",
+ "kind": "Full page",
+ "description": "A complete ready-made app download landing page.",
+ "components": [
+  "LND-05"
+ ]
+}

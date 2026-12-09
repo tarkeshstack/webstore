@@ -1,0 +1,10 @@
+{
+ "id": "saasfull",
+ "name": "SaaS Landing Page",
+ "category": "Business",
+ "kind": "Full page",
+ "description": "A complete ready-made software landing page in one piece.",
+ "components": [
+  "LND-01"
+ ]
+}

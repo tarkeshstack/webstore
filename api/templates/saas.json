@@ -1,0 +1,16 @@
+{
+ "id": "saas",
+ "name": "SaaS Startup Kit",
+ "category": "Business",
+ "kind": "Starter kit",
+ "description": "Top bar, hero, features, numbers, pricing, call to action and footer. Everything a software product page needs.",
+ "components": [
+  "NAV-01",
+  "SEC-01",
+  "SEC-03",
+  "SEC-04",
+  "CRD-03",
+  "SEC-05",
+  "SEC-08"
+ ]
+}

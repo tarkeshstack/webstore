@@ -1,0 +1,12 @@
+{
+ "id": "pdp",
+ "name": "Product Detail Page",
+ "category": "Shop",
+ "kind": "Starter kit",
+ "description": "Product page with gallery, options and buy box, with header and footer.",
+ "components": [
+  "NAV-02",
+  "ECM-02",
+  "SEC-08"
+ ]
+}

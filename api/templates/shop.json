@@ -1,0 +1,15 @@
+{
+ "id": "shop",
+ "name": "Online Shop Kit",
+ "category": "Shop",
+ "kind": "Starter kit",
+ "description": "Centered hero, product cards, numbers band, newsletter signup and footer.",
+ "components": [
+  "NAV-02",
+  "SEC-01",
+  "CRD-01",
+  "SEC-04",
+  "FRM-04",
+  "SEC-08"
+ ]
+}
