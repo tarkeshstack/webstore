@@ -34,8 +34,8 @@
   --c-head:#090D10; --c-link:#7DB4E6; color-scheme:dark;
 }
 /* bench (preview stage) palettes, inherited into every shadow root */
-.stagehost{--bg:#F7F8FA;--card:#FFFFFF;--ink:#111827;--muted:#667085;--line:#D5DBE3}
-:root[data-stage="dark"] .stagehost{--bg:#11171D;--card:#1A222B;--ink:#E8EDF2;--muted:#93A0AE;--line:#2C3843}
+.stagehost,.box-prev{--bg:#F7F8FA;--card:#FFFFFF;--ink:#111827;--muted:#667085;--line:#D5DBE3}
+:root[data-stage="dark"] .stagehost,:root[data-stage="dark"] .box-prev{--bg:#11171D;--card:#1A222B;--ink:#E8EDF2;--muted:#93A0AE;--line:#2C3843}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -134,6 +134,22 @@ pre.code{margin:0;padding:14px;background:var(--c-sunk);border-top:1px solid var
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60}
 .box{position:fixed;top:0;right:0;bottom:0;z-index:70;width:min(440px,100%);background:var(--c-surface);border-left:1px solid var(--c-line);display:flex;flex-direction:column;gap:12px;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) 16px}
 .scrim[hidden],.box[hidden]{display:none}
+.box{width:min(540px,100%)}
+@media(min-width:1000px){body.boxopen{padding-right:min(540px,100%)}}
+.box-prev{flex:1;min-height:140px;overflow:auto;border:1px solid var(--c-line);border-radius:8px;background:var(--bg,#fff);position:relative}
+.box.dropping .box-prev{outline:3px dashed var(--c-accent,#F2B705);outline-offset:-3px}
+.bx-empty{padding:40px 18px;text-align:center;color:var(--c-mute)}
+.bx-empty b{display:block;font:700 24px var(--f-display);text-transform:uppercase;color:var(--c-ink);margin-bottom:6px}
+.bx-i{position:relative;border-bottom:1px dashed var(--c-line)}
+.bx-h{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:6px;padding:5px 8px;background:var(--c-surface);border-bottom:1px solid var(--c-line);font-size:12.5px;cursor:grab}
+.bx-h .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bx-g{color:var(--c-mute);font-weight:700;letter-spacing:-2px}
+.bx-b{pointer-events:none;padding:0}
+.bx-i.before::before,.bx-i.after::after{content:"";position:absolute;left:0;right:0;height:5px;background:var(--c-accent,#F2B705);z-index:5;box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+.bx-i.before::before{top:-3px}.bx-i.after::after{bottom:-3px}
+.bx-i.moving{opacity:.35}
+.stagehost,.foot-l{cursor:grab}
+details.cd summary{cursor:pointer;color:var(--c-mute);font-size:13px;margin-bottom:6px}
 .box-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .box-head h3{font:700 28px/1 var(--f-display);text-transform:uppercase;margin:0}
 .box p{margin:0;color:var(--c-mute);font-size:14px}
@@ -195,12 +211,13 @@ pre.code{margin:0;padding:14px;background:var(--c-sunk);border-top:1px solid var
 </div>
 
 <div class="scrim" id="scrim" hidden></div>
-<aside class="box" id="box" hidden aria-label="Toolbox">
-  <div class="box-head"><h3>Your toolbox</h3><button class="mini" id="boxClose" type="button">Close</button></div>
-  <p>Press “+ Toolbox” under any part, then copy everything as one snippet.</p>
-  <ul class="box-list" id="boxList"></ul>
-  <textarea id="boxCode" readonly spellcheck="false" aria-label="Combined code"></textarea>
-  <div class="box-acts"><button class="big" id="copyAll" type="button">Copy all code</button><button class="mini" id="clearBox" type="button">Empty toolbox</button></div>
+<aside class="box" id="box" hidden aria-label="Your page">
+  <div class="box-head"><h3>Your page</h3><button class="mini" id="boxClose" type="button">Close</button></div>
+  <p>Drag any part from the store into this panel, or press “+ Toolbox”. Your page builds here as you go. Drag its rows to reorder.</p>
+  <div class="box-prev" id="boxPrev" aria-label="Live page preview"></div>
+  <div class="box-acts"><button class="big" id="dlJson" type="button">Download JSON</button><button class="big" id="dlCss" type="button">Download CSS</button></div>
+  <div class="box-acts"><button class="mini" id="dlHtml" type="button">Download HTML</button><button class="mini" id="copyAll" type="button">Copy HTML + CSS</button><button class="mini" id="clearBox" type="button">Empty page</button></div>
+  <details class="cd"><summary>Show combined code</summary><textarea id="boxCode" readonly spellcheck="false" aria-label="Combined code"></textarea></details>
 </aside>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -2512,8 +2529,8 @@ add('mobile','Phone screens','Bottom sheet',
   var pending=[];
   function card(p){
     var a=el('article','part'+(p.fit?' full':''));a.id=p.code.toLowerCase();a.dataset.code=p.code;
-    a.innerHTML='<div class="stagehost" role="group" aria-label="Preview of '+esc(p.name)+'"></div>'
-     +'<div class="foot"><div class="foot-l"><span class="pn">'+p.code+'</span><h4>'+esc(p.name)+'</h4></div>'
+    a.innerHTML='<div class="stagehost" draggable="true" title="Drag into your page" role="group" aria-label="Preview of '+esc(p.name)+'"></div>'
+     +'<div class="foot"><div class="foot-l" draggable="true" title="Drag into your page"><span class="pn">'+p.code+'</span><h4>'+esc(p.name)+'</h4></div>'
      +'<div class="acts"><button class="mini" data-act="code" type="button">Code</button><button class="mini" data-act="copy" type="button">Copy</button><button class="mini'+(state.box.indexOf(p.code)>-1?' on':'')+'" data-act="add" type="button">'+(state.box.indexOf(p.code)>-1?'In toolbox ✓':'+ Toolbox')+'</button></div></div>'
      +'<pre class="code" hidden></pre>';
     pending.push([$('.stagehost',a),p]);
@@ -2599,22 +2616,87 @@ add('mobile','Phone screens','Bottom sheet',
   function syncAddButtons(){
     $$('.part').forEach(function(a){var b=$('button[data-act="add"]',a),on=state.box.indexOf(a.dataset.code)>-1;b.classList.toggle('on',on);b.textContent=on?'In toolbox ✓':'+ Toolbox'});
   }
+  function saveBox(){store.set('uihs.box',state.box);syncAddButtons();renderBox()}
   function toggleBox(code){
     var i=state.box.indexOf(code);
-    if(i>-1){state.box.splice(i,1);toast('Removed '+code)}else{state.box.push(code);toast('Added '+code+' to your toolbox')}
-    store.set('uihs.box',state.box);syncAddButtons();renderBox();
+    if(i>-1){state.box.splice(i,1);toast('Removed '+code)}else{state.box.push(code);toast('Added '+code+' to your page')}
+    saveBox();
+  }
+  function mountPage(host,p){
+    var root=host.attachShadow({mode:'open'});
+    var inner=p.fit?'<div class="fitbox"><div class="frame" style="width:'+p.fit+'px">'+p.html+'</div></div>':'<div class="slot">'+p.html+'</div>';
+    root.innerHTML='<style>:host{display:block;font:14px/1.45 var(--f-body,"IBM Plex Sans",system-ui,sans-serif);color:var(--ink);background:var(--bg)}*,*::before,*::after{box-sizing:border-box}.slot{width:100%;display:flex;justify-content:center;padding:14px}.fitbox{overflow:hidden}.frame{transform-origin:0 0}button,input,select,textarea{font:inherit;color:inherit}h1,h2,h3,h4,h5,h6{font-family:inherit}'+p.css+'</style>'+inner;
+    if(p.fit)fitFrame(host,root);
   }
   function renderBox(){
     var n=state.box.length;$('#boxCount').textContent=n;$('#boxCount').dataset.n=n;
-    var ul=$('#boxList');ul.textContent='';
-    if(!n){ul.appendChild(el('li',null,'<span class="nm">Nothing here yet.</span>'))}
-    state.box.forEach(function(c){var p=partMap[c];
-      var li=el('li',null,'<span class="pn">'+c+'</span><span class="nm">'+esc(p.name)+'</span><button class="mini" type="button" aria-label="Remove '+c+'">Remove</button>');
-      $('button',li).addEventListener('click',function(){toggleBox(c)});ul.appendChild(li)});
+    var pv=$('#boxPrev');pv.textContent='';
+    if(!n)pv.appendChild(el('div','bx-empty','<b>Empty page</b>Drag a part here, or press “+ Toolbox” under any part.'));
+    state.box.forEach(function(c,i){var p=partMap[c];
+      var it=el('div','bx-i','<div class="bx-h" draggable="true" title="Drag to reorder"><span class="bx-g">⋮⋮</span><span class="pn">'+c+'</span><span class="nm">'+esc(p.name)+'</span><button class="mini" data-m="up" type="button" aria-label="Move up">↑</button><button class="mini" data-m="down" type="button" aria-label="Move down">↓</button><button class="mini" data-m="rm" type="button" aria-label="Remove '+c+'">✕</button></div><div class="bx-b"></div>');
+      it.dataset.i=i;pv.appendChild(it);mountPage($('.bx-b',it),p);
+    });
     $('#boxCode').value=n?codeAll(state.box.map(function(c){return partMap[c]})):'';
-    $('#copyAll').disabled=!n;
+    ['#copyAll','#dlJson','#dlCss','#dlHtml'].forEach(function(q){$(q).disabled=!n});
   }
-  function openBox(o){if(o)$('#side').classList.remove('open');$('#box').hidden=!o;$('#scrim').hidden=!o;if(o)$('#boxClose').focus()}
+  $('#boxPrev').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-m]');if(!b)return;var i=+b.closest('.bx-i').dataset.i,m=b.dataset.m;
+    if(m==='rm'){state.box.splice(i,1)}else{var j=m==='up'?i-1:i+1;if(j<0||j>=state.box.length)return;var c=state.box.splice(i,1)[0];state.box.splice(j,0,c)}
+    saveBox();
+  });
+  var drag=null;
+  function dropIndex(y){var items=$$('.bx-i',$('#boxPrev')),k;
+    for(k=0;k<items.length;k++){var r=items[k].getBoundingClientRect();if(y<r.top+r.height/2)return k}
+    return items.length}
+  function clearMarks(){$$('.bx-i',$('#boxPrev')).forEach(function(x){x.classList.remove('before','after','moving')});$('#box').classList.remove('dropping')}
+  document.addEventListener('dragstart',function(e){
+    var card=e.target.closest&&e.target.closest('.part'),row=e.target.closest&&e.target.closest('.bx-i');
+    if(row&&$('#box').contains(row)){drag={kind:'move',i:+row.dataset.i};row.classList.add('moving');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','row')}
+    else if(card&&(e.target.classList.contains('stagehost')||e.target.classList.contains('foot-l'))){drag={kind:'new',code:card.dataset.code};e.dataTransfer.effectAllowed='copy';e.dataTransfer.setData('text/plain',card.dataset.code);
+      if(window.innerWidth>=1000&&$('#box').hidden)openBox(true)}
+  });
+  document.addEventListener('dragover',function(e){
+    if(!drag||!$('#box').contains(e.target))return;e.preventDefault();e.dataTransfer.dropEffect=drag.kind==='move'?'move':'copy';
+    $('#box').classList.add('dropping');
+    var items=$$('.bx-i',$('#boxPrev')),k=dropIndex(e.clientY);
+    items.forEach(function(x,i){x.classList.toggle('before',i===k);x.classList.toggle('after',k===items.length&&i===items.length-1)});
+  });
+  document.addEventListener('drop',function(e){
+    if(!drag||!$('#box').contains(e.target))return;e.preventDefault();
+    var k=dropIndex(e.clientY);
+    if(drag.kind==='new'){state.box.splice(k,0,drag.code);toast('Added '+drag.code+' to your page')}
+    else{var c=state.box.splice(drag.i,1)[0];state.box.splice(k>drag.i?k-1:k,0,c)}
+    drag=null;clearMarks();saveBox();
+  });
+  document.addEventListener('dragend',function(){drag=null;clearMarks()});
+  function scopeParts(css,sc){
+    function splitTop(s,ch){var out=[],d=0,q='',cur='',i,c;for(i=0;i<s.length;i++){c=s[i];
+      if(q){cur+=c;if(c===q&&s[i-1]!=='\\')q='';continue}
+      if(c==='"'||c==="'"){q=c;cur+=c;continue}
+      if(c==='('||c==='[')d++;else if(c===')'||c===']')d--;
+      if(c===ch&&d===0){out.push(cur);cur=''}else cur+=c}
+      if(cur.trim())out.push(cur);return out}
+    function scopeSel(x){x=x.trim();if(/^:host/.test(x))return sc+x.replace(/^:host(\(([^)]*)\))?/,function(m,a,b){return b||''});if(/^(html|body|:root)$/.test(x))return sc;if(/^(html|body)\s/.test(x))return sc+' '+x.replace(/^(html|body)\s+/,'');return sc+' '+x}
+    var sh;try{sh=new CSSStyleSheet();sh.replaceSync(css)}catch(err){return css+'\n'}
+    var out=[];
+    (function walk(rules,ind){Array.prototype.forEach.call(rules,function(r){
+      if(r.type===1){out.push(ind+splitTop(r.selectorText,',').map(scopeSel).join(',\n'+ind)+' {');splitTop(r.style.cssText,';').forEach(function(d){d=d.trim();if(d)out.push(ind+'  '+d+';')});out.push(ind+'}')}
+      else if(r.type===4||r.type===12){out.push(ind+'@'+(r.type===4?'media ':'supports ')+r.conditionText+' {');walk(r.cssRules,ind+'  ');out.push(ind+'}')}
+      else out.push(ind+r.cssText)})})(sh.cssRules,'');
+    return out.join('\n')+'\n'}
+  function pageCss(){
+    var head='/* My page: one stylesheet. Wrap each component\'s HTML in <div class="blk-N"> in the order of the JSON file. */\n'+rootVars()+'\n'+RESET+'\n\n';
+    return head+state.box.map(function(c,i){var p=partMap[c];return '/* blk-'+(i+1)+' · '+c+' · '+p.name+' */\n'+scopeParts(p.css,'.blk-'+(i+1))}).join('\n')}
+  function pageJson(){
+    var b=BRANDS[cfg.brand];
+    return JSON.stringify({format:'ui-hardware-page',version:1,title:'My page',
+      theme:{accent:b.h,ink:b.i,radius:CORNERS[cfg.corner].v,mode:cfg.stage},
+      blocks:state.box.map(function(c,i){var p=partMap[c];return {id:'blk-'+(i+1),component:{code:c,group:(p.a&&p.a.name)||'',bin:p.bin,name:p.name},fit:p.fit||0,html:p.html,css:p.css}})},null,2)}
+  function saveFile(name,text,type){var u=URL.createObjectURL(new Blob([text],{type:type})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},1500);toast('Downloaded '+name)}
+  $('#dlJson').addEventListener('click',function(){saveFile('my-page.json',pageJson(),'application/json')});
+  $('#dlCss').addEventListener('click',function(){saveFile('my-page.css',pageCss(),'text/css')});
+  $('#dlHtml').addEventListener('click',function(){saveFile('my-page.html','<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My page</title>\n'+codeAll(state.box.map(function(c){return partMap[c]})).replace('<style>','<style>\nbody{margin:0}')+'</body></html>','text/html')});
+  function openBox(o){if(o)$('#side').classList.remove('open');$('#box').hidden=!o;var wide=window.innerWidth>=1000;$('#scrim').hidden=!o||wide;document.body.classList.toggle('boxopen',!!o&&wide);if(o&&!wide)$('#boxClose').focus()}
   $('#boxBtn').addEventListener('click',function(){openBox(true)});
   $('#boxClose').addEventListener('click',function(){openBox(false)});
   function openSide(o){$('#side').classList.toggle('open',o);$('#menuBtn').setAttribute('aria-expanded',String(o));if(o){$('#box').hidden=true;$('#scrim').hidden=false}else if($('#box').hidden){$('#scrim').hidden=true}}
@@ -2622,7 +2704,7 @@ add('mobile','Phone screens','Bottom sheet',
   $('#sideClose').addEventListener('click',function(){openSide(false)});
   $('#scrim').addEventListener('click',function(){openBox(false);openSide(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('#box').hidden)openBox(false);openSide(false)}});
-  $('#clearBox').addEventListener('click',function(){state.box=[];store.set('uihs.box',state.box);syncAddButtons();renderBox()});
+  $('#clearBox').addEventListener('click',function(){state.box=[];saveBox()});
   $('#copyAll').addEventListener('click',function(){
     var t=$('#boxCode');
     copyText(t.value).then(function(ok){if(ok)toast('Copied '+state.box.length+' parts');else{t.focus();t.select();toast('Copy is blocked here. The code is selected, press copy.')}});
