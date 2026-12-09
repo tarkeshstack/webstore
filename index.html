@@ -34,8 +34,8 @@
   --c-head:#090D10; --c-link:#7DB4E6; color-scheme:dark;
 }
 /* bench (preview stage) palettes, inherited into every shadow root */
-.stagehost,.box-prev{--bg:#F7F8FA;--card:#FFFFFF;--ink:#111827;--muted:#667085;--line:#D5DBE3}
-:root[data-stage="dark"] .stagehost,:root[data-stage="dark"] .box-prev{--bg:#11171D;--card:#1A222B;--ink:#E8EDF2;--muted:#93A0AE;--line:#2C3843}
+.stagehost,.box-prev,.sr-t{--bg:#F7F8FA;--card:#FFFFFF;--ink:#111827;--muted:#667085;--line:#D5DBE3}
+:root[data-stage="dark"] .stagehost,:root[data-stage="dark"] .box-prev,:root[data-stage="dark"] .sr-t{--bg:#11171D;--card:#1A222B;--ink:#E8EDF2;--muted:#93A0AE;--line:#2C3843}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -137,6 +137,20 @@ pre.code{margin:0;padding:14px;background:var(--c-sunk);border-top:1px solid var
 .box{width:min(540px,100%)}
 @media(min-width:1000px){body.boxopen{padding-right:min(540px,100%)}}
 
+.bx-search{display:flex;align-items:center;gap:8px;height:46px;padding:0 6px 0 12px;border:2px solid var(--c-line);border-radius:10px;background:var(--c-bg);color:var(--c-ink);flex:none}
+.bx-search:focus-within{border-color:var(--c-accent,#F2B705)}
+.bx-search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:inherit;font:inherit;font-size:16px}
+.bx-search button{background:none;border:0;color:inherit;font-size:22px;padding:4px 10px}
+.box-res{flex:1;min-height:140px;overflow:auto;display:grid;grid-template-columns:1fr;gap:10px;align-content:start;grid-auto-rows:max-content}
+.box-res[hidden],.box-prev[hidden]{display:none}
+.sr{flex:none;border:1px solid var(--c-line);border-radius:10px;overflow:hidden;background:var(--c-surface)}
+.sr-t{height:150px;overflow:hidden;background:var(--bg,#F7F8FA);pointer-events:none;position:relative}
+.sr-f{display:flex;align-items:center;gap:8px;padding:8px 10px;border-top:1px solid var(--c-line)}
+.sr-f .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.sr-f .big{padding:8px 14px;font-size:14px}
+.sr-f .big.on{background:var(--c-accent,#F2B705);color:#141E27}
+.sr-note{padding:18px;text-align:center;color:var(--c-mute)}
+@media(min-width:1000px){.box-res{grid-template-columns:1fr 1fr}}
 .box-prev{flex:1;min-height:140px;overflow:auto;border:1px solid var(--c-line);border-radius:8px;background:var(--bg,#fff);position:relative}
 .box.dropping .box-prev{outline:3px dashed var(--c-accent,#F2B705);outline-offset:-3px}
 .bx-empty{padding:40px 18px;text-align:center;color:var(--c-mute)}
@@ -234,6 +248,8 @@ body.boxopen{padding-bottom:76px}
 <aside class="box" id="box" hidden aria-label="Your page">
   <div class="box-head"><h3>Your page <small id="boxN">0</small></h3><button class="mini" id="boxClose" type="button">Close</button></div>
   <p>Drag any part from the store into this panel, or press “+ Toolbox”. Your page builds here as you go. Drag its rows to reorder.</p>
+  <div class="bx-search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="boxQ" type="text" inputmode="search" placeholder="Search parts to add: slider, clock, form…" autocomplete="off" aria-label="Search parts to add to your page"><button id="boxQx" type="button" hidden aria-label="Clear search">×</button></div>
+  <div class="box-res" id="boxRes" hidden></div>
   <div class="box-prev" id="boxPrev" aria-label="Live page preview"></div>
   <div class="box-acts"><button class="big" id="dlJson" type="button">Download JSON</button><button class="big" id="dlCss" type="button">Download CSS</button></div>
   <div class="box-acts"><button class="mini" id="dlHtml" type="button">Download HTML</button><button class="mini" id="copyAll" type="button">Copy HTML + CSS</button><button class="mini" id="clearBox" type="button">Empty page</button></div>
@@ -2657,8 +2673,27 @@ add('mobile','Phone screens','Bottom sheet',
       it.dataset.i=i;pv.appendChild(it);mountPage($('.bx-b',it),p);
     });
     $('#boxCode').value=n?codeAll(state.box.map(function(c){return partMap[c]})):'';
+    markRes();
     ['#copyAll','#dlJson','#dlCss','#dlHtml'].forEach(function(q){$(q).disabled=!n});
   }
+  var resShown=12;
+  function markRes(){$$('.sr',$('#boxRes')).forEach(function(r){var on=state.box.indexOf(r.dataset.code)>-1,b=$('button',r);b.classList.toggle('on',on);b.textContent=on?'✓ Added':'+ Add'})}
+  function renderRes(){
+    var q=$('#boxQ').value.trim().toLowerCase(),R=$('#boxRes'),on=q.length>=1;
+    $('#boxQx').hidden=!on;R.hidden=!on;$('#boxPrev').hidden=on;R.textContent='';if(!on)return;
+    var toks=q.split(/\s+/).filter(Boolean);
+    var hits=PARTS.filter(function(p){var h=(p.code+' '+p.name+' '+p.bin+' '+p.a.name+' '+p.a.kw).toLowerCase();return toks.every(function(t){return h.indexOf(t)>-1})});
+    if(!hits.length){R.appendChild(el('div','sr-note','<b>Nothing found</b><br>Try “slider”, “clock”, “checkout” or “card”.'));return}
+    hits.slice(0,resShown).forEach(function(p){
+      var d=el('div','sr','<div class="sr-t"></div><div class="sr-f"><span class="pn">'+p.code+'</span><span class="nm">'+esc(p.name)+'</span><button class="big" type="button">+ Add</button></div>');
+      d.dataset.code=p.code;R.appendChild(d);try{mountPage($('.sr-t',d),p)}catch(e){}
+      $('button',d).addEventListener('click',function(){toggleBox(p.code)});
+    });
+    if(hits.length>resShown){var m=el('div','sr-note','<button class="big" type="button">Show more ('+(hits.length-resShown)+' left)</button>');$('button',m).addEventListener('click',function(){resShown+=12;renderRes()});R.appendChild(m)}
+    markRes();
+  }
+  $('#boxQ').addEventListener('input',function(){resShown=12;renderRes()});
+  $('#boxQx').addEventListener('click',function(){$('#boxQ').value='';renderRes();$('#boxQ').focus()});
   $('#boxPrev').addEventListener('click',function(e){
     var b=e.target.closest('button[data-m]');if(!b)return;var i=+b.closest('.bx-i').dataset.i,m=b.dataset.m;
     if(m==='rm'){state.box.splice(i,1)}else{var j=m==='up'?i-1:i+1;if(j<0||j>=state.box.length)return;var c=state.box.splice(i,1)[0];state.box.splice(j,0,c)}
